@@ -31,7 +31,7 @@ export function ScrollToTop() {
       onClick={goTop}
       aria-label="Back to start"
       tabIndex={visible ? 0 : -1}
-      className={`fixed right-3 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-[190] flex h-11 w-11 items-center justify-center rounded-full border border-edge bg-raised/90 text-mist shadow-[0_12px_32px_-12px_rgba(0,0,0,0.65)] backdrop-blur-md transition-[opacity,transform,colors] duration-300 hover:border-lilac hover:text-lilac focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilac/60 sm:right-5 sm:h-12 sm:w-12 ${
+      className={`scroll-top-fab fixed right-3 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-[190] flex h-11 w-11 items-center justify-center rounded-full border border-edge bg-raised/90 text-mist shadow-[0_12px_32px_-12px_rgba(0,0,0,0.65)] backdrop-blur-md transition-[opacity,transform,colors] duration-300 hover:border-lilac hover:text-lilac focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilac/60 sm:right-5 sm:h-12 sm:w-12 ${
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0"

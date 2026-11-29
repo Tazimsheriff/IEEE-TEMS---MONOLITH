@@ -110,15 +110,15 @@ export function Countdown() {
 
   return (
     <div
-      className="grid w-full grid-cols-4 gap-1.5 sm:flex sm:flex-wrap sm:items-stretch sm:justify-center sm:gap-3"
+      className="countdown-row"
       aria-label="Countdown to MONOLITH on 21 December 2026 at 9:00 AM IST"
     >
       {cells.map((cell) => (
         <div
           key={cell.label}
-          className="countdown-cell flex min-w-0 flex-col items-center justify-center rounded-md px-1.5 py-2.5 sm:px-4 sm:py-3.5"
+          className="countdown-cell flex min-w-0 flex-col items-center justify-center rounded-md px-1 py-2 sm:px-4 sm:py-3.5"
         >
-          <div className="font-display text-mist leading-none">
+          <div className="font-display tabular-nums text-mist leading-none">
             {ready ? (
               <Counter
                 value={cell.value}
@@ -135,10 +135,10 @@ export function Countdown() {
                 gap={0}
               />
             ) : (
-              <span className="text-xl sm:text-3xl">––</span>
+              <span className="text-xl tabular-nums sm:text-3xl">––</span>
             )}
           </div>
-          <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-mute sm:mt-1.5 sm:text-[10px] sm:tracking-[0.18em]">
+          <span className="mt-1 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.04em] text-mute sm:mt-1.5 sm:text-[10px] sm:tracking-[0.14em]">
             {cell.label}
           </span>
         </div>

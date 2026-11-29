@@ -8,7 +8,7 @@ import SplitText from "@/components/SplitText";
 const STATS = [
   { value: 2, label: "Days", suffix: "" },
   { value: 1000, label: "Innovators", suffix: "+" },
-  { value: 17, label: "Prize Pool", prefix: "₹", suffix: "K+" },
+  { value: 15, label: "Prize Pool", prefix: "₹", suffix: "K+" },
   { value: 20, label: "Mentors", suffix: "+" },
 ];
 

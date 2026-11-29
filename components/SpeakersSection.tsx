@@ -29,8 +29,8 @@ type SpeakerCard = {
 const SPEAKERS: SpeakerCard[] = [
   {
     id: "thiaga",
-    name: "Thiaga Sir",
-    role: "Leadership & Product Mentor · CaratLane (A TATA Product)",
+    name: "Mr. Thiyaga B",
+    role: "AVP, CaratLane (A TATA Product)",
     badge: "Featured · Day 1 · 40–45 min + Q&A",
     frontImage: "/speakers/thiaga-front.png",
     backImage: "/speakers/thiaga-back.svg",

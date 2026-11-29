@@ -20,7 +20,7 @@ const LEGACY_EVENTS: LegacyEvent[] = [
     title: "ASCENDRA 5.0",
     year: "2026",
     tag: "Team Legacy",
-    stat: "IEEE TEMS SEC",
+    stat: "IEEE TEMS Sairam Chapter",
     src: "/legacy/ascendra-4.jpg",
     highlight: true,
   },
@@ -37,7 +37,7 @@ const LEGACY_EVENTS: LegacyEvent[] = [
     title: "ASCENDRA 3.0",
     year: "2024",
     tag: "Flagship Meet",
-    stat: "IEEE CS × TEMS",
+    stat: "IEEE CS × IEEE TEMS Sairam Chapter",
     src: "/legacy/ascendra-3.jpg",
   },
   {
@@ -69,7 +69,7 @@ const LEGACY_EVENTS: LegacyEvent[] = [
     title: "SOS — Students of Sairam",
     year: "2025",
     tag: "Community",
-    stat: "IEEE TEMS SEC",
+    stat: "IEEE TEMS Sairam Chapter",
     src: "/legacy/sos-students-of-sairam.jpg",
   },
   {
@@ -92,8 +92,8 @@ const LEGACY_EVENTS: LegacyEvent[] = [
     id: "intemstellar",
     title: "Intemstellar",
     year: "2024",
-    tag: "TEMS Events",
-    stat: "IEEE TEMS Production",
+    tag: "Chapter Events",
+    stat: "By IEEE TEMS Sairam Chapter",
     src: "/legacy/intemstellar.jpg",
   },
   {
@@ -176,7 +176,7 @@ export function LegacyHoneycombSection() {
               Our legacy
             </h2>
             <p className="mt-3 max-w-md text-sm text-dusk">
-              Milestones from IEEE TEMS SEC SBC — swipe the filmstrip.
+              Milestones from IEEE TEMS Sairam Chapter — swipe the filmstrip.
             </p>
           </div>
           <p className="text-xs text-mute">

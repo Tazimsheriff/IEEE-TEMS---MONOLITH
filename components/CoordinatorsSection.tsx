@@ -15,7 +15,7 @@ export function CoordinatorsSection() {
         The people behind it
       </h2>
       <p className="mt-3 text-sm text-dusk">
-        Student coordinators · IEEE TEMS SEC SBC
+        Student coordinators · IEEE TEMS Sairam Chapter
       </p>
 
       <ul className="heading-gap grid grid-cols-1 gap-x-10 border-t border-hairline sm:grid-cols-2 lg:grid-cols-3">

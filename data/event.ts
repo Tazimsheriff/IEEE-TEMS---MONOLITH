@@ -1,3 +1,8 @@
+import { CHAPTER_LINKEDIN_URL } from "@/data/chapter";
+import { PASS_FORMS } from "@/data/passes";
+
+export const DEFAULT_VENUE = "Venue to be announced";
+
 export interface ScheduleItem {
   time: string;
   title: string;
@@ -73,37 +78,36 @@ export const EVENT: EventConfig = {
     shortRange: "21-22 December 2026",
   },
   EVENT_START_ISO: "2026-12-21T09:00:00+05:30",
-  // TODO: Replace with confirmed venue once finalised; displays "Venue to be announced" when empty or unset.
-  VENUE: "Venue to be announced",
+  // TODO: Replace with confirmed venue once finalised; displays DEFAULT_VENUE when empty or unset.
+  VENUE: DEFAULT_VENUE,
   REG_URLS: {
-    day1: "https://forms.gle/REPLACE_DAY1", // TODO: Replace with Day 1 registration or payment form URL
-    day2: "https://forms.gle/REPLACE_DAY2", // TODO: Replace with Day 2 registration or payment form URL
-    full: "https://forms.gle/REPLACE_FULL", // TODO: Replace with Both Days registration or payment form URL
+    day1: PASS_FORMS.day1.formUrl,
+    day2: PASS_FORMS.day2.formUrl,
+    full: PASS_FORMS.both.formUrl,
   },
   SOCIALS: {
-    instagram: "https://instagram.com/REPLACE", // TODO: Replace with IEEE TEMS / MONOLITH Instagram URL
-    linkedin: "https://linkedin.com/company/REPLACE", // TODO: Replace with IEEE TEMS / MONOLITH LinkedIn URL
+    instagram: "https://instagram.com/REPLACE", // TODO: Replace with IEEE TEMS Sairam Chapter / MONOLITH Instagram URL
+    linkedin: CHAPTER_LINKEDIN_URL,
   },
   CONTACT: {
     phone: "+91 XXXXX XXXXX", // TODO: Replace with student coordinator or organiser phone number
     email: "hello@REPLACE.com", // TODO: Replace with official contact email
   },
-  ORGANISER: "IEEE TEMS",
-  // TODO: Replace placeholder phone numbers for each student coordinator before launch.
+  ORGANISER: "IEEE TEMS Sairam Chapter",
   COORDINATORS: [
-    { name: "Giriprasad K", phone: "+91 XXXXX XXXXX" },
-    { name: "Tazim Sheriff R", phone: "+91 XXXXX XXXXX" },
-    { name: "Mithrahasini", phone: "+91 XXXXX XXXXX" },
-    { name: "Thanishka Yogesh", phone: "+91 XXXXX XXXXX" },
-    { name: "Surya", phone: "+91 XXXXX XXXXX" },
-    { name: "Sathya", phone: "+91 XXXXX XXXXX" },
+    { name: "Giriprasad K", phone: "+91 94444 97574" },
+    { name: "Tazim Sheriff R", phone: "+91 96770 54449" },
+    { name: "Thanishka Yogesh", phone: "+91 90256 58705" },
+    { name: "Mithrahasini T S", phone: "+91 99622 64193" },
+    { name: "Surya S", phone: "+91 73389 27172" },
+    { name: "Sathya P", phone: "+91 88070 20505" },
   ],
-  SPEAKER: "To be announced",
+  SPEAKER: "Mr. Thiyaga B, AVP, CaratLane",
 };
 
 export function getDisplayVenue(): string {
   const trimmed = EVENT.VENUE.trim();
-  return trimmed.length > 0 ? trimmed : "Venue to be announced";
+  return trimmed.length > 0 ? trimmed : DEFAULT_VENUE;
 }
 
 export const HERO_COPY = {
@@ -131,7 +135,7 @@ export const DAYS_COPY = {
   day1: {
     label: "Day 1",
     date: "21 December",
-    title: "Management Summit by IEEE TEMS",
+    title: "Management Summit by IEEE TEMS Sairam Chapter",
     theme: "Lead. Debate. Build.",
     tagline: "Where management meets technology.",
     passPrice: "₹100",
@@ -254,15 +258,14 @@ export const JUDGING_DATA: {
   ],
 };
 
-// TODO: Confirm Day 1 prize breakdown (first place ₹3,000, first runner-up ₹3,000, second runner-up ₹1,000) with organisers before launch.
 export const PRIZES_DATA = {
-  totalPool: "₹17,000",
+  totalPool: "₹15,000",
   totalLabel: "Total prize pool",
   certificateNote: "Participation certificates for Day 2 participants.",
   day1: [
-    { place: "First place", amount: "₹3,000" },
-    { place: "First runner-up", amount: "₹3,000" },
-    { place: "Second runner-up", amount: "₹1,000" },
+    { place: "1st Place", amount: "₹2,500" },
+    { place: "2nd Place", amount: "₹1,500" },
+    { place: "3rd Place", amount: "₹1,000" },
   ],
   day2: [
     { place: "First place", amount: "₹5,000" },
@@ -307,7 +310,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What is MONOLITH?",
     answer:
-      "MONOLITH is a two-day IEEE TEMS festival that brings together technology, management, innovation and collaboration. From industry insights and networking to technical challenges and building solutions, MONOLITH offers an opportunity to learn, connect and showcase your skills.",
+      "MONOLITH is a two-day festival by IEEE TEMS Sairam Chapter that brings together technology, management, innovation and collaboration. From industry insights and networking to technical challenges and building solutions, MONOLITH offers an opportunity to learn, connect and showcase your skills.",
   },
   {
     question: "Do I have to attend both days?",
@@ -342,7 +345,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Will participants receive certificates and prizes?",
     answer:
-      "MONOLITH features a total proposed prize pool of ₹17,000 across both days. Participation certificates will be provided for both Day 1 and Day 2 participants. Winners will receive prizes based on their performance in the respective competitions.",
+      "MONOLITH features a total proposed prize pool of ₹15,000 across both days. Participation certificates will be provided for both Day 1 and Day 2 participants. Winners will receive prizes based on their performance in the respective competitions.",
   },
 ];
 
@@ -373,7 +376,7 @@ export const PARTNERS: PartnerSlot[] = [
 
 /** Community partner marks for the LogoLoop marquee — add `logo` when assets land. */
 export const COMMUNITY_PARTNERS: PartnerSlot[] = [
-  { id: "cp-1", name: "IEEE TEMS", tier: "partner" },
+  { id: "cp-1", name: "IEEE TEMS Sairam Chapter", tier: "partner" },
   { id: "cp-2", name: "Student Branch", tier: "partner" },
   { id: "cp-3", name: "Dev Collective", tier: "partner" },
   { id: "cp-4", name: "Campus Hub", tier: "partner" },

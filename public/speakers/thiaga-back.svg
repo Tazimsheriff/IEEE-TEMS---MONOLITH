@@ -8,11 +8,11 @@
   <rect width="640" height="900" rx="48" fill="url(#bg)"/>
   <rect x="56" y="72" width="528" height="4" rx="2" fill="#9867e1"/>
   <text x="320" y="140" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#9867e1">SPEAKER PASS</text>
-  <text x="320" y="210" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#f8f8ff">Thiaga Sir</text>
-  <text x="320" y="265" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#c9b8e0">Industry Speaker · Day 1</text>
+  <text x="320" y="210" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#f8f8ff">Mr. Thiyaga B</text>
+  <text x="320" y="265" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#c9b8e0">Industry Speaker &#183; Day 1</text>
 
   <text x="80" y="360" font-family="Inter, Arial, sans-serif" font-size="14" letter-spacing="3" fill="#9867e1">ROLE</text>
-  <text x="80" y="400" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#f8f8ff">Leadership &amp; Product Mentor</text>
+  <text x="80" y="400" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#f8f8ff">AVP</text>
 
   <text x="80" y="470" font-family="Inter, Arial, sans-serif" font-size="14" letter-spacing="3" fill="#9867e1">COMPANY</text>
   <text x="80" y="510" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#f8f8ff">CaratLane</text>

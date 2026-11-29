@@ -25,6 +25,10 @@
   --shadow-cta: 0 12px 36px -8px rgba(152, 103, 225, 0.55);
   --section-y: clamp(3rem, 6vw, 5rem);
   --heading-gap: clamp(1.5rem, 3vw, 2.5rem);
+  /* Tune how far the wordmark and its back ray sit below the navbar. */
+  --hero-title-offset: clamp(2.5rem, 6vh, 4.5rem);
+  --countdown-tile: clamp(76px, 8vw, 140px);
+  --countdown-gap: clamp(6px, 1.5vw, 12px);
   --background: #07040d;
   --foreground: #f8f8ff;
   --card: #1e1925;
@@ -336,6 +340,13 @@ body {
     drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55))
     drop-shadow(0 0 10px rgba(232, 217, 255, 0.55))
     drop-shadow(0 0 22px rgba(152, 103, 225, 0.45));
+  /* Pull the next block into the unused em-box below the caps. */
+  margin-bottom: -0.16em;
+}
+
+.hero-title {
+  transform: translateY(var(--hero-title-offset));
+  margin-bottom: var(--hero-title-offset);
 }
 
 .laser-strike-line {
@@ -349,6 +360,387 @@ body {
 
 .laser-drip-layer canvas {
   mix-blend-mode: screen;
+}
+
+/* Frosted liquid glass. Dark-blue logo ink needs a readable white tint. */
+.hero-logo-pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.36));
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 32px rgba(124, 58, 237, 0.35);
+}
+
+.hero-logo-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.14) 28%,
+    transparent 54%
+  );
+  pointer-events: none;
+}
+
+.hero-chapter-logo {
+  position: relative;
+  z-index: 1;
+  height: clamp(40px, 5.5vw, 64px);
+  width: auto;
+  max-width: 70vw;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
+}
+
+[data-theme="light"] .hero-logo-pill {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.55));
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 24px rgba(124, 58, 237, 0.16);
+}
+
+[data-theme="light"] .hero-chapter-logo {
+  filter: none;
+}
+
+.chapter-trigger {
+  display: inline-flex;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.hero-logo-pill,
+.chapter-linkedin-pill {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.chapter-trigger:hover {
+  transform: translateY(-2px);
+}
+
+.chapter-trigger:hover .hero-logo-pill {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 36px rgba(124, 58, 237, 0.55);
+}
+
+.chapter-trigger:focus-visible,
+.chapter-linkedin-pill:focus-visible,
+.chapter-close:focus-visible,
+.chapter-dialog:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+.chapter-dialog:focus {
+  outline: none;
+}
+
+.chapter-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(8, 6, 16, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.chapter-dialog {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85dvh;
+  overflow: hidden;
+  color: var(--text-primary);
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--bg-panel) 90%, white) 0%,
+    color-mix(in srgb, var(--bg-deep) 88%, transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-bottom: 0;
+  border-radius: 1.5rem 1.5rem 0 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 64px rgba(124, 58, 237, 0.32);
+}
+
+.chapter-dialog::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    transparent 46%
+  );
+  pointer-events: none;
+}
+
+.chapter-dialog-scroll {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 85dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.75rem 1.25rem 1.5rem;
+}
+
+.chapter-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-panel) 72%, transparent);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.chapter-linkedin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.chapter-linkedin-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.35);
+}
+
+@media (min-width: 640px) {
+  .chapter-backdrop {
+    align-items: center;
+    padding: 1.5rem;
+  }
+
+  .chapter-dialog {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 1.5rem;
+  }
+
+  .chapter-dialog-scroll {
+    padding: 2rem 1.75rem 1.75rem;
+  }
+}
+
+[data-theme="light"] .chapter-backdrop {
+  background: rgba(28, 18, 48, 0.4);
+}
+
+[data-theme="light"] .chapter-dialog {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.94), rgba(245, 242, 251, 0.9));
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28),
+    0 20px 48px rgba(76, 29, 149, 0.16);
+}
+
+[data-theme="light"] .chapter-linkedin-pill {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.58));
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="light"] .chapter-trigger:hover .hero-logo-pill {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28),
+    0 12px 28px rgba(124, 58, 237, 0.28);
+}
+
+html[data-modal-open] header.nav-safe-top {
+  padding-right: calc(0.75rem + var(--scrollbar-gap, 0px));
+}
+
+html[data-modal-open] .scroll-top-fab {
+  margin-right: var(--scrollbar-gap, 0px);
+}
+
+@media (min-width: 640px) {
+  html[data-modal-open] header.nav-safe-top {
+    padding-right: calc(1.25rem + var(--scrollbar-gap, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-trigger,
+  .chapter-trigger:hover,
+  .hero-logo-pill,
+  .chapter-linkedin-pill,
+  .chapter-linkedin-pill:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+.chapter-dialog.terms-dialog {
+  max-width: 620px;
+  max-height: 90dvh;
+  flex-direction: column;
+}
+
+.terms-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  max-height: 90dvh;
+}
+
+.terms-header {
+  flex-shrink: 0;
+  padding: 1.5rem 1.25rem 0.75rem;
+}
+
+.terms-progress-track {
+  height: 2px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border-subtle);
+}
+
+.terms-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand), var(--accent-strong));
+  transition: width 120ms linear;
+}
+
+.terms-scroll-wrapper {
+  position: relative;
+  display: flex;
+  flex: 1 1 0%;
+  min-height: 0;
+}
+
+.terms-scroll-region {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.75rem 1.25rem 1.5rem;
+  border-radius: 0.75rem;
+}
+
+.terms-scroll-region:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: -3px;
+}
+
+.terms-scroll-fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3.25rem;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--bg-deep) 95%, transparent)
+  );
+}
+
+[data-theme="light"] .terms-scroll-fade {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(245, 242, 251, 0.96)
+  );
+}
+
+.terms-footer {
+  flex-shrink: 0;
+  border-top: 1px solid var(--border-subtle);
+  padding: 0.9rem 1.25rem max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+.terms-checkbox {
+  height: 1.125rem;
+  width: 1.125rem;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+.terms-checkbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+@media (min-width: 640px) {
+  .terms-header {
+    padding: 1.75rem 1.75rem 0.75rem;
+  }
+
+  .terms-scroll-wrapper {
+    flex: 0 1 auto;
+    height: 50dvh;
+    max-height: 50dvh;
+  }
+
+  .terms-scroll-region {
+    height: 100%;
+    padding: 0.75rem 1.75rem 1.5rem;
+  }
+
+  .terms-footer {
+    padding: 1rem 1.75rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terms-progress-fill {
+    transition: none;
+  }
 }
 
 [data-theme="light"] .title-laser-text {
@@ -532,16 +924,22 @@ body {
   border-color: rgba(0, 0, 0, 0.22);
 }
 
-.countdown-cell {
-  min-width: 0;
-  background: rgba(152, 103, 225, 0.06);
-  border: 1px solid var(--border-subtle);
+.countdown-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--countdown-gap);
+  width: min(100%, calc(4 * var(--countdown-tile) + 3 * var(--countdown-gap)));
+  margin-inline: auto;
 }
 
-@media (min-width: 640px) {
-  .countdown-cell {
-    min-width: 4.5rem;
-  }
+.countdown-cell {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+  background: rgba(152, 103, 225, 0.06);
+  border: 1px solid var(--border-subtle);
+  font-variant-numeric: tabular-nums;
 }
 
 @supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {

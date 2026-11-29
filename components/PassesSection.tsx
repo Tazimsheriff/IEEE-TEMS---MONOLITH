@@ -1,12 +1,61 @@
 "use client";
 
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check, Zap } from "lucide-react";
-import { EVENT, PASSES_DATA } from "@/data/event";
+import { TermsModal, type TermsModalMode } from "@/components/TermsModal";
+import { PASSES_DATA, type PassOption } from "@/data/event";
+import { PASS_FORMS, type PassKey } from "@/data/passes";
+
+const PASS_KEY_MAP: Record<PassOption["urlKey"], PassKey> = {
+  day1: "day1",
+  day2: "day2",
+  full: "both",
+};
+
+interface ModalState {
+  open: boolean;
+  mode: TermsModalMode;
+  passKey: PassKey;
+  sessionKey: number;
+  triggerEl: HTMLElement | null;
+}
 
 export function PassesSection() {
   const shouldReduceMotion = useReducedMotion();
-  const fullPassUrl = EVENT.REG_URLS.full.trim();
+  const [modal, setModal] = useState<ModalState>({
+    open: false,
+    mode: "gate",
+    passKey: "both",
+    sessionKey: 0,
+    triggerEl: null,
+  });
+
+  const openGate = (passKey: PassKey, triggerEl: HTMLElement) => {
+    setModal((prev) => ({
+      open: true,
+      mode: "gate",
+      passKey,
+      sessionKey: prev.sessionKey + 1,
+      triggerEl,
+    }));
+  };
+
+  const openReadOnly = (triggerEl: HTMLElement) => {
+    setModal((prev) => ({
+      open: true,
+      mode: "readonly",
+      passKey: "both",
+      sessionKey: prev.sessionKey + 1,
+      triggerEl,
+    }));
+  };
+
+  const closeModal = () => {
+    setModal((prev) => ({ ...prev, open: false }));
+  };
+
+  const hasFullPass = PASS_FORMS.both.formUrl.trim().length > 0;
 
   return (
     <section
@@ -38,8 +87,8 @@ export function PassesSection() {
 
       <div className="heading-gap grid grid-cols-1 gap-6 md:grid-cols-3 items-stretch">
         {PASSES_DATA.map((pass, idx) => {
-          const url = EVENT.REG_URLS[pass.urlKey].trim();
-          const hasUrl = url.length > 0;
+          const gateKey = PASS_KEY_MAP[pass.urlKey];
+          const hasForm = PASS_FORMS[gateKey].formUrl.trim().length > 0;
 
           return (
             <motion.article
@@ -52,10 +101,11 @@ export function PassesSection() {
                 delay: idx * 0.07,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={`glass-panel flex flex-col justify-between rounded-[14px] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 ${pass.featured
-                ? "ring-2 ring-amethyst/70 shadow-[0_0_40px_rgba(139,92,246,0.28)]"
-                : ""
-                }`}
+              className={`glass-panel flex flex-col justify-between rounded-[14px] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 ${
+                pass.featured
+                  ? "ring-2 ring-amethyst/70 shadow-[0_0_40px_rgba(139,92,246,0.28)]"
+                  : ""
+              }`}
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 min-h-[28px]">
@@ -93,20 +143,20 @@ export function PassesSection() {
               </div>
 
               <div className="mt-8">
-                {hasUrl ? (
-                  <a
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`group flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-wider active:scale-[0.98] ${pass.featured ? "cta-primary" : "cta-secondary"
-                      }`}
+                {hasForm ? (
+                  <button
+                    type="button"
+                    onClick={(event) => openGate(gateKey, event.currentTarget)}
+                    className={`group flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-wider active:scale-[0.98] ${
+                      pass.featured ? "cta-primary" : "cta-secondary"
+                    }`}
                   >
                     <span>{pass.buttonLabel}</span>
                     <ArrowRight
                       className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                       aria-hidden="true"
                     />
-                  </a>
+                  </button>
                 ) : (
                   <button
                     type="button"
@@ -122,7 +172,7 @@ export function PassesSection() {
         })}
       </div>
 
-      {/* Centered GForm Redirect CTA (No on-site form) */}
+      {/* Centered GForm Gate CTA */}
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -130,22 +180,39 @@ export function PassesSection() {
         transition={{ duration: 0.45, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
         className="mt-8 sm:mt-10 flex flex-col items-center text-center"
       >
-        <a
-          href={fullPassUrl || "#passes"}
-          target={fullPassUrl ? "_blank" : undefined}
-          rel={fullPassUrl ? "noopener noreferrer" : undefined}
-          className="cta-primary group inline-flex items-center justify-center gap-2.5 rounded-full px-9 py-4 text-sm sm:text-base font-semibold uppercase tracking-wider active:scale-[0.98]"
+        <button
+          type="button"
+          disabled={!hasFullPass}
+          onClick={(event) => openGate("both", event.currentTarget)}
+          className="cta-primary group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full px-9 py-4 text-sm sm:text-base font-semibold uppercase tracking-wider active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <span>Register Now via Google Form</span>
           <ArrowRight
             className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
             aria-hidden="true"
           />
-        </a>
+        </button>
         <p className="mt-3 text-xs sm:text-sm text-dusk">
-          Secure your spot · Redirects to official Google Form
+          You&apos;ll review and accept the{" "}
+          <button
+            type="button"
+            onClick={(event) => openReadOnly(event.currentTarget)}
+            className="underline decoration-lilac/60 underline-offset-4 transition-colors hover:text-mist"
+          >
+            Terms &amp; Conditions
+          </button>{" "}
+          before registering.
         </p>
       </motion.div>
+
+      <TermsModal
+        open={modal.open}
+        onClose={closeModal}
+        mode={modal.mode}
+        passKey={modal.passKey}
+        sessionKey={modal.sessionKey}
+        returnFocusTarget={modal.triggerEl}
+      />
     </section>
   );
 }

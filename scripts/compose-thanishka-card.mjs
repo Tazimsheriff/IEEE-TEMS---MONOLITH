@@ -29,7 +29,7 @@ const cardSvg = Buffer.from(`<svg width="${W}" height="${H}" xmlns="http://www.w
   <rect width="100%" height="100%" rx="48" fill="url(#bg)"/>
   <circle cx="320" cy="310" r="216" fill="none" stroke="#9867e1" stroke-width="3" opacity="0.7"/>
   <text x="320" y="620" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#f8f8ff">Thanishka Yogesh</text>
-  <text x="320" y="665" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#c9b8e0">Student Coordinator · IEEE TEMS</text>
+  <text x="320" y="665" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#c9b8e0">Student Coordinator · IEEE TEMS Sairam Chapter</text>
   <text x="320" y="740" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" letter-spacing="4" fill="#9867e1">SPEAKER</text>
   <text x="320" y="775" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#958e9d">MONOLITH 2026</text>
 </svg>`);

@@ -1,8 +1,11 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
-import { ArrowDown } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDown, Info } from "lucide-react";
 import { EVENT, getDisplayVenue } from "@/data/event";
+import { ChapterLogoMark } from "@/components/ChapterLogoMark";
+import { ChapterModal } from "@/components/ChapterModal";
 import { Countdown } from "@/components/Countdown";
 import Magnet from "@/components/Magnet";
 import DotGrid from "@/components/DotGrid";
@@ -30,6 +33,8 @@ export function Hero() {
   const compact = useIsCompact();
   const { theme } = useTheme();
   const isLight = theme === "light";
+  const shouldReduceMotion = useReducedMotion();
+  const [chapterOpen, setChapterOpen] = useState(false);
 
   return (
     <section
@@ -105,8 +110,8 @@ export function Hero() {
 
       <div className="relative z-10 -mt-[100svh]">
         <div className="relative z-[1] flex min-h-[100svh] w-full flex-col justify-end pt-20 sm:pt-24">
-          <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-4 pb-6 text-center sm:px-8 sm:pb-8">
-            <div className="relative mb-2 inline-flex w-full max-w-[min(100%,22rem)] flex-col items-stretch sm:max-w-none sm:w-auto">
+          <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-4 pb-2 text-center sm:px-8 sm:pb-3">
+            <div className="hero-title relative inline-flex w-full max-w-[min(100%,22rem)] flex-col items-stretch sm:max-w-none sm:w-auto">
               <div
                 ref={laserSurfaceRef}
                 aria-hidden="true"
@@ -117,7 +122,35 @@ export function Hero() {
               </h1>
             </div>
 
-            <div className="mt-3 flex flex-col items-center gap-2 sm:mt-4">
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.5,
+                delay: shouldReduceMotion ? 0 : 0.15,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="mt-4 flex w-full max-w-full justify-center"
+            >
+              <button
+                type="button"
+                className="chapter-trigger"
+                aria-label="About IEEE TEMS Sairam Chapter"
+                aria-haspopup="dialog"
+                aria-expanded={chapterOpen}
+                onClick={() => setChapterOpen(true)}
+              >
+                <span className="flex max-w-full flex-col items-center">
+                  <ChapterLogoMark priority />
+                  <span className="mt-2 inline-flex max-w-full items-center justify-center gap-1 text-center text-[10px] uppercase tracking-[0.14em] text-mute sm:text-xs sm:tracking-[0.16em] sm:text-sm">
+                    <span>By IEEE TEMS Sairam Chapter</span>
+                    <Info className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  </span>
+                </span>
+              </button>
+            </motion.div>
+
+            <div className="mt-2 flex flex-col items-center gap-2 sm:mt-3">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-mist sm:text-sm sm:tracking-[0.2em] sm:text-base">
                 {EVENT.EVENT_DATES.shortRange}
               </p>
@@ -132,13 +165,13 @@ export function Hero() {
               </p>
             </div>
 
-            <div className="mt-5 w-full max-w-md sm:mt-6 sm:max-w-none">
+            <div className="mt-3 w-full max-w-md sm:mt-4 sm:max-w-none">
               <Suspense fallback={null}>
                 <Countdown />
               </Suspense>
             </div>
 
-            <div className="mt-5 flex w-full max-w-sm flex-col items-center justify-center gap-3 sm:mt-6 sm:max-w-none sm:w-auto sm:flex-row">
+            <div className="mt-3 flex w-full max-w-sm flex-col items-center justify-center gap-3 sm:mt-4 sm:max-w-none sm:w-auto sm:flex-row">
               <Magnet
                 padding={40}
                 magnetStrength={2}
@@ -170,7 +203,7 @@ export function Hero() {
             <a
               href="#about"
               aria-label="Scroll to about"
-              className="mt-5 flex flex-col items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-mute transition-colors hover:text-lilac sm:mt-6"
+              className="mt-1 flex flex-col items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-mute transition-colors hover:text-lilac sm:mt-2"
             >
               <span>Scroll</span>
               <ArrowDown
@@ -183,6 +216,7 @@ export function Hero() {
 
         <div id="hero-end" className="section-rule w-full scroll-mt-24" />
       </div>
+      <ChapterModal open={chapterOpen} onClose={() => setChapterOpen(false)} />
     </section>
   );
 }

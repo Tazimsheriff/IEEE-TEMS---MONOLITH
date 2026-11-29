@@ -38,11 +38,11 @@ const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "MONOLITH — 21-22 December 2026 | IEEE TEMS",
+  title: "MONOLITH 2026 | IEEE TEMS Sairam Chapter",
   description: `A two-day student technology festival organised by ${EVENT.ORGANISER}. Lead on Day 1 at the Management Summit, build on Day 2 at the Sprintathon. ${EVENT.EVENT_DATES.shortRange}, ${getDisplayVenue()}.`,
   keywords: [
     "MONOLITH",
-    "IEEE TEMS",
+    "IEEE TEMS Sairam Chapter",
     "technology festival",
     "management summit",
     "sprintathon",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "MONOLITH — Two-Day Student Technology Festival",
     description:
-      "Lead on Day 1, build on Day 2. Management Summit and Sprintathon on 21-22 December 2026, organised by IEEE TEMS.",
+      `Lead on Day 1, build on Day 2. Management Summit and Sprintathon on 21-22 December 2026, organised by ${EVENT.ORGANISER}.`,
     type: "website",
     locale: "en_IN",
     siteName: "MONOLITH",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "MONOLITH — 21-22 December 2026",
     description:
-      "A two-day student technology festival by IEEE TEMS. Lead on Day 1, build on Day 2.",
+      `A two-day student technology festival by ${EVENT.ORGANISER}. Lead on Day 1, build on Day 2.`,
   },
 };
 
