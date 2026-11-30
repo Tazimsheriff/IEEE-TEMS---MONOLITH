@@ -70,6 +70,7 @@ export function PassesSection() {
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         className="text-center max-w-2xl mx-auto"
       >
+        <p className="section-label mb-3">Passes 06</p>
         <div className="glass-surface-lite inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-lilac mb-3">
           <Zap className="h-3.5 w-3.5" aria-hidden="true" />
           Festival Passes

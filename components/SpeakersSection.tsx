@@ -30,7 +30,7 @@ const SPEAKERS: SpeakerCard[] = [
   {
     id: "thiaga",
     name: "Mr. Thiyaga B",
-    role: "AVP, CaratLane (A TATA Product)",
+    role: "AVP of CaratLane (A TATA Product)",
     badge: "Featured · Day 1 · 40–45 min + Q&A",
     frontImage: "/speakers/thiaga-front.png",
     backImage: "/speakers/thiaga-back.svg",
@@ -162,7 +162,7 @@ export function SpeakersSection() {
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.5 }}
       >
-        <p className="section-label">Speakers 06</p>
+        <p className="section-label">Speakers 04</p>
         <h2
           id="speakers-heading"
           className="mt-4 font-display text-3xl font-semibold tracking-tight text-mist sm:text-4xl"

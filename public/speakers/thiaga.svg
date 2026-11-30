@@ -15,7 +15,7 @@
   <circle cx="320" cy="250" r="92" fill="#22152f" stroke="#9867e1" stroke-width="3"/>
   <text x="320" y="268" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="56" font-weight="700" fill="#e8d9ff">TB</text>
   <text x="320" y="520" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="700" fill="#f8f8ff">Mr. Thiyaga B</text>
-  <text x="320" y="575" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" fill="#c9b8e0">AVP, CaratLane (A TATA Product)</text>
+  <text x="320" y="575" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" fill="#c9b8e0">AVP of CaratLane (A TATA Product)</text>
   <rect x="180" y="640" width="280" height="2" fill="#9867e1" opacity="0.55"/>
   <text x="320" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#9867e1">FEATURED SPEAKER</text>
   <text x="320" y="740" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" fill="#958e9d">MONOLITH &#183; Day 1</text>

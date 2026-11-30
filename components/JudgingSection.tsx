@@ -12,7 +12,7 @@ export function JudgingSection() {
       aria-labelledby="judging-heading"
       className="section-y mx-auto max-w-6xl px-4 sm:px-8"
     >
-      <p className="section-label">Judging</p>
+      <p className="section-label">Judging 05</p>
       <h2
         id="judging-heading"
         className="mt-4 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-mist"

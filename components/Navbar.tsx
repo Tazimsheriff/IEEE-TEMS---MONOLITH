@@ -1,17 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FocusEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import SquishSwitch from "@/components/SquishSwitch.jsx";
 
+export const NAV_SHOW_ON_SCROLL_UP = true;
+
+const SCROLL_HIDE_THRESHOLD = 24;
+const SCROLL_DIRECTION_HYSTERESIS = 6;
+
 const NAV_LINKS = [
   { href: "#about", label: "About" },
   { href: "#days", label: "Days" },
   { href: "#prizes", label: "Prizes" },
-  { href: "#passes", label: "Passes" },
   { href: "#speakers", label: "Speakers" },
+  { href: "#passes", label: "Passes" },
   { href: "#sponsors", label: "Sponsors" },
   { href: "#faq", label: "FAQ" },
 ];
@@ -19,14 +24,62 @@ const NAV_LINKS = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hiddenByScroll, setHiddenByScroll] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let rafId = 0;
+    let lastY = window.scrollY;
+    let anchorY = lastY;
+    let lastDir = 0; // 1 = down, -1 = up, 0 = none
+
+    const updateFromScroll = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setScrolled(y > SCROLL_HIDE_THRESHOLD);
+
+      if (y <= SCROLL_HIDE_THRESHOLD) {
+        setHiddenByScroll(false);
+        lastY = y;
+        anchorY = y;
+        lastDir = 0;
+        return;
+      }
+
+      const delta = y - lastY;
+      if (delta !== 0) {
+        const dir = delta > 0 ? 1 : -1;
+        if (dir !== lastDir) {
+          anchorY = lastY;
+          lastDir = dir;
+        }
+        const excursion = y - anchorY;
+        if (excursion >= SCROLL_DIRECTION_HYSTERESIS) {
+          setHiddenByScroll(true);
+        } else if (
+          NAV_SHOW_ON_SCROLL_UP &&
+          excursion <= -SCROLL_DIRECTION_HYSTERESIS
+        ) {
+          setHiddenByScroll(false);
+        }
+      }
+
+      lastY = y;
+    };
+
+    const onScroll = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(updateFromScroll);
+    };
+
+    updateFromScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -43,8 +96,26 @@ export function Navbar() {
     };
   }, [open]);
 
+  const handleFocusCapture = () => {
+    setFocusWithin(true);
+  };
+
+  const handleBlurCapture = (event: FocusEvent<HTMLElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setFocusWithin(false);
+    }
+  };
+
+  const isHidden = hiddenByScroll && !open && !focusWithin;
+
   return (
-    <header className="nav-safe-top pointer-events-none fixed inset-x-0 top-0 z-[200] px-3 sm:px-5">
+    <header
+      inert={isHidden}
+      onFocusCapture={handleFocusCapture}
+      onBlurCapture={handleBlurCapture}
+      className={`nav-safe-top nav-auto-hide pointer-events-none fixed inset-x-0 top-0 z-[200] px-3 sm:px-5 ${isHidden ? "is-hidden" : ""
+        }`}
+    >
       <a
         href="#main-content"
         className="pointer-events-auto sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-mist focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-void"
@@ -53,9 +124,8 @@ export function Navbar() {
       </a>
 
       <div
-        className={`nav-gradient-pill pointer-events-auto mx-auto flex w-full max-w-6xl items-center gap-2 rounded-full px-2.5 py-1.5 sm:px-4 sm:py-2 ${
-          scrolled ? "is-scrolled" : ""
-        }`}
+        className={`nav-gradient-pill pointer-events-auto mx-auto flex w-full max-w-6xl items-center gap-2 rounded-full px-2.5 py-1.5 sm:px-4 sm:py-2 ${scrolled ? "is-scrolled" : ""
+          }`}
       >
         <nav
           aria-label="Primary"

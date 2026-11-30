@@ -111,7 +111,7 @@ export function PrizesSection() {
           transition={{ duration: 0.5 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <p className="section-label">Prizes 04</p>
+          <p className="section-label">Prizes 03</p>
           <h2
             id="prizes-heading"
             className="mt-4 font-display text-4xl font-semibold tracking-tight text-mist sm:text-5xl md:text-6xl"

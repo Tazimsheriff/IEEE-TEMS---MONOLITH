@@ -15,6 +15,19 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { SpeakersSection } from "@/components/SpeakersSection";
 import { SponsorsPartnersSection } from "@/components/SponsorsPartnersSection";
 
+const PAGE_SECTIONS = [
+  { id: "about", Component: AboutSection },
+  { id: "days", Component: DaysSection },
+  { id: "prizes", Component: PrizesSection },
+  { id: "speakers", Component: SpeakersSection },
+  { id: "judging", Component: JudgingSection },
+  { id: "passes", Component: PassesSection },
+  { id: "sponsors", Component: SponsorsPartnersSection },
+  { id: "legacy", Component: LegacyHoneycombSection },
+  { id: "faq", Component: FaqSection },
+  { id: "coordinators", Component: CoordinatorsSection },
+] as const;
+
 export default function HomePage() {
   return (
     <ReactiveShell>
@@ -27,47 +40,17 @@ export default function HomePage() {
             <Hero />
           </div>
 
-          <PullSection zIndex={35} tone="void">
-            <AboutSection />
-          </PullSection>
+          {PAGE_SECTIONS.map(({ id, Component }, index) => (
+            <PullSection
+              key={id}
+              zIndex={35 + index * 10}
+              tone={index % 2 === 0 ? "void" : "deep"}
+            >
+              <Component />
+            </PullSection>
+          ))}
 
-          <PullSection zIndex={40} tone="deep">
-            <DaysSection />
-          </PullSection>
-
-          <PullSection zIndex={50} tone="void">
-            <SpeakersSection />
-          </PullSection>
-
-          <PullSection zIndex={60} tone="deep">
-            <JudgingSection />
-          </PullSection>
-
-          <PullSection zIndex={70} tone="void">
-            <PrizesSection />
-          </PullSection>
-
-          <PullSection zIndex={80} tone="deep">
-            <PassesSection />
-          </PullSection>
-
-          <PullSection zIndex={90} tone="void">
-            <LegacyHoneycombSection />
-          </PullSection>
-
-          <PullSection zIndex={100} tone="deep">
-            <SponsorsPartnersSection />
-          </PullSection>
-
-          <PullSection zIndex={110} tone="void">
-            <FaqSection />
-          </PullSection>
-
-          <PullSection zIndex={120} tone="deep">
-            <CoordinatorsSection />
-          </PullSection>
-
-          <PullSection zIndex={130} tone="void">
+          <PullSection zIndex={35 + PAGE_SECTIONS.length * 10} tone="void">
             <Footer />
           </PullSection>
         </main>

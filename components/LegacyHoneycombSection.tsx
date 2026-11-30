@@ -168,7 +168,7 @@ export function LegacyHoneycombSection() {
           className="flex flex-col gap-3 sm:gap-4 sm:flex-row sm:items-end sm:justify-between"
         >
           <div>
-            <p className="section-label">Glimpse 07</p>
+            <p className="section-label">Glimpse 08</p>
             <h2
               id="legacy-heading"
               className="mt-4 font-sans text-3xl font-semibold tracking-tight text-mist sm:text-4xl"

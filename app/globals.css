@@ -167,6 +167,34 @@ html {
   padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
 }
 
+.nav-auto-hide {
+  visibility: visible;
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 250ms ease,
+    opacity 250ms ease,
+    visibility 0s linear 0s;
+}
+
+.nav-auto-hide.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-120%);
+  opacity: 0;
+  transition:
+    transform 250ms ease,
+    opacity 250ms ease,
+    visibility 0s linear 250ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-auto-hide,
+  .nav-auto-hide.is-hidden {
+    transition: none;
+  }
+}
+
 /* Clears the floating nav pill + safe area for fixed/underlay content */
 .nav-clearance {
   padding-top: calc(env(safe-area-inset-top, 0px) + 5.75rem);

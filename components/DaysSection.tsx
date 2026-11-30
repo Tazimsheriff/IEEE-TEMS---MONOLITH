@@ -1,10 +1,17 @@
 "use client";
 
-import { DAY1_PITCH_AREAS, DAY2_THEMES, DAYS_COPY } from "@/data/event";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
+import { DAY2_THEMES, DAYS_COPY } from "@/data/event";
 import FadeContent from "@/components/FadeContent";
 import SplitText from "@/components/SplitText";
 
 export function DaysSection() {
+  const [tracksOpen, setTracksOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+  const tracksPanelId = "day2-tracks-panel";
+
   return (
     <section
       id="days"
@@ -99,45 +106,67 @@ export function DaysSection() {
               </li>
             ))}
           </ul>
-        </article>
-      </div>
 
-      {/* Themes — numbered like PEC Domains */}
-      <div className="mt-10 sm:mt-12">
-        <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-mist">
-          Day 2 tracks
-        </h3>
-        <div className="mt-5 divide-y divide-hairline border-y border-hairline sm:mt-6">
-          {DAY2_THEMES.map((theme, i) => (
-            <div
-              key={theme.id}
-              className="grid grid-cols-[2.5rem_1fr] gap-3 py-4 sm:grid-cols-[4rem_1fr_1.2fr] sm:items-baseline sm:gap-8 sm:py-5"
+          <div className="mt-6">
+            <button
+              type="button"
+              aria-expanded={tracksOpen}
+              aria-controls={tracksPanelId}
+              onClick={() => setTracksOpen((prev) => !prev)}
+              className="cta-ghost inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-raised/35 px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-tight backdrop-blur-sm active:scale-[0.98]"
             >
-              <span className="font-display text-sm text-lilac tabular-nums">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h4 className="font-display text-base sm:text-lg font-semibold text-mist">
-                {theme.title}
-              </h4>
-              <p className="col-span-2 text-sm text-dusk leading-relaxed sm:col-span-1">
-                {theme.description}
-              </p>
-            </div>
-          ))}
-        </div>
+              <span>{tracksOpen ? "Hide tracks" : "View tracks"}</span>
+              <ChevronDown
+                className={`h-4 w-4 text-lilac ${shouldReduceMotion ? "" : "transition-transform duration-200"
+                  } ${tracksOpen ? "rotate-180" : ""}`}
+                aria-hidden="true"
+              />
+            </button>
 
-        <div className="mt-6 sm:mt-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mute">
-            Day 1 pitch areas
-          </p>
-          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-            {DAY1_PITCH_AREAS.map((area) => (
-              <li key={area} className="text-sm text-dusk">
-                {area}
-              </li>
-            ))}
-          </ul>
-        </div>
+            <AnimatePresence initial={false}>
+              {tracksOpen && (
+                <motion.div
+                  id={tracksPanelId}
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 1, height: "auto" }
+                      : { opacity: 0, height: 0 }
+                  }
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, height: 0 }
+                  }
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.25, ease: [0.16, 1, 0.3, 1] }
+                  }
+                  className="overflow-hidden"
+                >
+                  <div className="mt-5 divide-y divide-hairline border-y border-hairline">
+                    {DAY2_THEMES.map((theme, i) => (
+                      <div key={theme.id} className="flex items-start gap-3 py-3.5">
+                        <span className="font-display text-sm text-lilac tabular-nums pt-0.5 shrink-0">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <div className="min-w-0">
+                          <h4 className="font-display text-sm sm:text-base font-semibold text-mist">
+                            {theme.title}
+                          </h4>
+                          <p className="mt-0.5 text-xs sm:text-sm text-dusk leading-relaxed">
+                            {theme.description}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </article>
       </div>
     </section>
   );

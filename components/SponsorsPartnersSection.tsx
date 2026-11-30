@@ -25,13 +25,12 @@ function PartnerCard({
 }) {
   const inner = (
     <div
-      className={`flex flex-col items-center justify-center gap-1.5 border border-hairline bg-raised/40 text-center transition-colors hover:border-lilac/40 ${
-        slot.logo
+      className={`flex flex-col items-center justify-center gap-1.5 border border-hairline bg-raised/40 text-center transition-colors hover:border-lilac/40 ${slot.logo
           ? large
             ? "min-h-[100px] px-6 py-5 sm:min-h-[112px]"
             : "min-h-[82px] px-4 py-4 sm:min-h-[90px]"
           : "px-4 py-4"
-      }`}
+        }`}
     >
       {slot.logo ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -42,9 +41,8 @@ function PartnerCard({
         />
       ) : (
         <span
-          className={`font-display font-semibold tracking-tight text-mist ${
-            large ? "text-lg sm:text-xl" : "text-sm sm:text-base"
-          }`}
+          className={`font-display font-semibold tracking-tight text-mist ${large ? "text-lg sm:text-xl" : "text-sm sm:text-base"
+            }`}
         >
           {slot.name}
         </span>
@@ -118,7 +116,7 @@ export function SponsorsPartnersSection() {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5 }}
         >
-          <p className="section-label">Sponsors 08</p>
+          <p className="section-label">Sponsors 07</p>
           <h2
             id="sponsors-heading"
             className="mt-4 font-display text-3xl font-semibold tracking-tight text-mist sm:text-4xl"

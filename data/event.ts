@@ -102,7 +102,7 @@ export const EVENT: EventConfig = {
     { name: "Surya S", phone: "+91 73389 27172" },
     { name: "Sathya P", phone: "+91 88070 20505" },
   ],
-  SPEAKER: "Mr. Thiyaga B, AVP, CaratLane",
+  SPEAKER: "Mr. Thiyaga B, AVP of CaratLane",
 };
 
 export function getDisplayVenue(): string {
@@ -135,7 +135,7 @@ export const DAYS_COPY = {
   day1: {
     label: "Day 1",
     date: "21 December",
-    title: "Management Summit by IEEE TEMS Sairam Chapter",
+    title: "Management Summit",
     theme: "Lead. Debate. Build.",
     tagline: "Where management meets technology.",
     passPrice: "₹100",
@@ -159,7 +159,7 @@ export const DAYS_COPY = {
   day2: {
     label: "Day 2",
     date: "22 December",
-    title: "Sprintathon",
+    title: "6 Hour Sprintathon",
     description:
       "Teams of 2-4 build a working solution to a problem statement. Open to all engineering students.",
     passPrice: "₹150",
@@ -193,14 +193,6 @@ export const DAY2_THEMES: DayTheme[] = [
     title: "FinTech",
     description: "Digital payments, financial management and financial security",
   },
-];
-
-export const DAY1_PITCH_AREAS: string[] = [
-  "AI and automation",
-  "Smart cities and sustainability",
-  "Healthcare and accessibility",
-  "Education and social impact",
-  "FinTech and digital innovation",
 ];
 
 export const SCHEDULE_DATA: {
