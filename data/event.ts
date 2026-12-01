@@ -69,6 +69,11 @@ export interface EventConfig {
   ORGANISER: string;
   COORDINATORS: readonly CoordinatorContact[];
   SPEAKER: string;
+  LOCATION: {
+    name: string;
+    mapsUrl: string;
+    embedUrl: string;
+  };
 }
 
 export const EVENT: EventConfig = {
@@ -103,6 +108,13 @@ export const EVENT: EventConfig = {
     { name: "Sathya P", phone: "+91 88070 20505" },
   ],
   SPEAKER: "Mr. Thiyaga B, AVP of CaratLane",
+  LOCATION: {
+    name: "Sri Sai Ram Engineering College",
+    mapsUrl: "https://maps.app.goo.gl/Swo6m9JaxSHrvm4U7",
+    // Embed for Sai Ram Engineering College (12.9602171, 80.0574071)
+    embedUrl:
+      "https://maps.google.com/maps?q=Sri+Sairam+Engineering+College%2C+Chennai&ll=12.9602171,80.0574071&z=16&output=embed",
+  },
 };
 
 export function getDisplayVenue(): string {
