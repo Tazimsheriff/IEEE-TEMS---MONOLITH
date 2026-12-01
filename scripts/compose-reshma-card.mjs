@@ -5,7 +5,37 @@ const W = 640;
 const H = 900;
 const PHOTO_SIZE = 420;
 
-// Landscape original (1024x664): crop around x ~45%, upper third y ~25% so face stays centered cleanly.
+const THEMES = {
+  dark: {
+    outFront: "public/speakers/reshma-front.png",
+    outBack: "public/speakers/reshma-back.svg",
+    bgTop: "#0d1a2a",
+    bgBottom: "#08121f",
+    accent: "#7dd3fc",
+    badgeFill: "rgba(14, 116, 144, 0.35)",
+    badgeText: "#e0f2fe",
+    name: "#ffffff",
+    role: "#e0f2fe",
+    mute: "#b6d4ea",
+    body: "#e2f0fa",
+    bodySoft: "#cfe3f2",
+  },
+  light: {
+    outFront: "public/speakers/reshma-front-light.png",
+    outBack: "public/speakers/reshma-back-light.svg",
+    bgTop: "#f3f9fd",
+    bgBottom: "#e5f2fb",
+    accent: "#00629b",
+    badgeFill: "rgba(0, 98, 155, 0.12)",
+    badgeText: "#00629b",
+    name: "#0b1f33",
+    role: "#1e3a54",
+    mute: "#355872",
+    body: "#1e3a54",
+    bodySoft: "#355872",
+  },
+};
+
 const srcMeta = await sharp("public/speakers/reshma-g-v-s.jpg").metadata();
 const srcW = srcMeta.width ?? 1024;
 const srcH = srcMeta.height ?? 664;
@@ -29,27 +59,6 @@ const roundPhoto = await sharp(photoBuf)
   .composite([{ input: circle, blend: "dest-in" }])
   .png()
   .toBuffer();
-
-const frontSvg = Buffer.from(`<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1a1028"/>
-      <stop offset="100%" stop-color="#12081c"/>
-    </linearGradient>
-  </defs>
-  <rect width="100%" height="100%" rx="48" fill="url(#bg)"/>
-  <circle cx="320" cy="300" r="216" fill="none" stroke="#9867e1" stroke-width="3" opacity="0.7"/>
-  <rect x="242" y="556" width="156" height="34" rx="17" fill="#5f279e" fill-opacity="0.35" stroke="#9867e1" stroke-opacity="0.7"/>
-  <text x="320" y="579" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#c9a8f5">WORKSHOP</text>
-  <text x="320" y="644" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#f8f8ff">Ms. Reshma G.V.S.</text>
-  <text x="320" y="688" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#c9b8e0">AI Developer &amp; Notion Campus Leader</text>
-  <text x="320" y="772" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#958e9d">MONOLITH &#183; Workshop</text>
-</svg>`);
-
-await sharp(frontSvg)
-  .composite([{ input: roundPhoto, top: 90, left: 110 }])
-  .png()
-  .toFile("public/speakers/reshma-front.png");
 
 function wrapText(text, maxChars) {
   const words = text.split(/\s+/);
@@ -82,47 +91,70 @@ const workshopDesc =
 const bioText =
   "AI Developer and Notion Campus Leader with experience in Agentic AI workflows and product development. She has led student communities and organized workshops promoting productivity through Notion.";
 
-const descLines = wrapText(workshopDesc, 36);
-const bioLines = wrapText(bioText, 36);
+for (const theme of Object.values(THEMES)) {
+  const frontSvg = Buffer.from(`<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${theme.bgTop}"/>
+      <stop offset="100%" stop-color="${theme.bgBottom}"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" rx="48" fill="url(#bg)"/>
+  <circle cx="320" cy="290" r="218" fill="none" stroke="${theme.accent}" stroke-width="5" opacity="0.95"/>
+  <rect x="228" y="546" width="184" height="38" rx="19" fill="${theme.badgeFill}" stroke="${theme.accent}" stroke-opacity="0.85"/>
+  <text x="320" y="572" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3" fill="${theme.badgeText}">WORKSHOP</text>
+  <text x="320" y="640" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="${theme.name}">Ms. Reshma G.V.S.</text>
+  <text x="320" y="686" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="600" fill="${theme.role}">AI Developer &amp; Notion Campus Leader</text>
+  <text x="320" y="770" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="${theme.mute}">MONOLITH · Workshop</text>
+</svg>`);
 
-let y = 256;
-const descSvg = descLines
-  .map((line) => {
-    const el = `  <text x="56" y="${y}" font-family="Inter, Arial, sans-serif" font-size="26" fill="#e2daf0">${escapeXml(line)}</text>`;
-    y += 35;
-    return el;
-  })
-  .join("\n");
+  await sharp(frontSvg)
+    .composite([{ input: roundPhoto, top: 80, left: 110 }])
+    .png()
+    .toFile(theme.outFront);
 
-const bioHeaderY = y + 34;
-y = bioHeaderY + 38;
-const bioSvg = bioLines
-  .map((line) => {
-    const el = `  <text x="56" y="${y}" font-family="Inter, Arial, sans-serif" font-size="26" fill="#ccc3d3">${escapeXml(line)}</text>`;
-    y += 35;
-    return el;
-  })
-  .join("\n");
+  const descLines = wrapText(workshopDesc, 34);
+  const bioLines = wrapText(bioText, 34);
 
-const backSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900" fill="none">
+  let y = 262;
+  const descSvg = descLines
+    .map((line) => {
+      const el = `  <text x="56" y="${y}" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="${theme.body}">${escapeXml(line)}</text>`;
+      y += 38;
+      return el;
+    })
+    .join("\n");
+
+  const bioHeaderY = y + 40;
+  y = bioHeaderY + 42;
+  const bioSvg = bioLines
+    .map((line) => {
+      const el = `  <text x="56" y="${y}" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="${theme.bodySoft}">${escapeXml(line)}</text>`;
+      y += 38;
+      return el;
+    })
+    .join("\n");
+
+  const backSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900" fill="none">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="640" y2="900" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#12081c"/>
-      <stop offset="1" stop-color="#1e0f32"/>
+      <stop stop-color="${theme.bgBottom}"/>
+      <stop offset="1" stop-color="${theme.bgTop}"/>
     </linearGradient>
   </defs>
   <rect width="640" height="900" rx="48" fill="url(#bg)"/>
-  <rect x="56" y="72" width="528" height="4" rx="2" fill="#9867e1"/>
-  <text x="56" y="120" font-family="Inter, Arial, sans-serif" font-size="16" letter-spacing="4" fill="#9867e1">WORKSHOP</text>
-  <text x="56" y="168" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="700" fill="#f8f8ff">Notion Made Easy</text>
+  <rect x="56" y="72" width="528" height="5" rx="2.5" fill="${theme.accent}"/>
+  <text x="56" y="124" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="${theme.accent}">WORKSHOP</text>
+  <text x="56" y="176" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="${theme.name}">Notion Made Easy</text>
 
-  <text x="56" y="216" font-family="Inter, Arial, sans-serif" font-size="14" letter-spacing="3" fill="#9867e1">ABOUT THE WORKSHOP</text>
+  <text x="56" y="226" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="${theme.accent}">ABOUT THE WORKSHOP</text>
 ${descSvg}
 
-  <text x="56" y="${bioHeaderY}" font-family="Inter, Arial, sans-serif" font-size="14" letter-spacing="3" fill="#9867e1">ABOUT THE SPEAKER</text>
+  <text x="56" y="${bioHeaderY}" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="${theme.accent}">ABOUT THE SPEAKER</text>
 ${bioSvg}
 </svg>
 `;
 
-fs.writeFileSync("public/speakers/reshma-back.svg", backSvg, "utf8");
-console.log("wrote public/speakers/reshma-front.png and public/speakers/reshma-back.svg", { finalY: y });
+  fs.writeFileSync(theme.outBack, backSvg, "utf8");
+  console.log("wrote", theme.outFront, "and", theme.outBack);
+}

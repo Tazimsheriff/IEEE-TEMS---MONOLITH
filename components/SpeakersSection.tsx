@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useTheme } from "@/components/ThemeProvider";
 
 const Lanyard = dynamic(() => import("@/components/Lanyard"), {
   ssr: false,
@@ -23,7 +24,9 @@ type SpeakerCard = {
   workshopDay?: string;
   workshopDuration?: string;
   frontImage: string;
+  frontImageLight?: string;
   backImage?: string;
+  backImageLight?: string;
   photo?: string;
   photoAlt?: string;
   photoPosition?: string;
@@ -43,7 +46,9 @@ const SPEAKERS: SpeakerCard[] = [
     role: "AVP of CaratLane (A TATA Product)",
     badge: "Featured · Day 1 · 40–45 min + Q&A",
     frontImage: "/speakers/thiaga-front.png",
+    frontImageLight: "/speakers/thiaga-front-light.png",
     backImage: "/speakers/thiaga-back.svg",
+    backImageLight: "/speakers/thiaga-back-light.svg",
     imageFit: "cover",
     finish: "glossy",
     topics: [
@@ -63,7 +68,9 @@ const SPEAKERS: SpeakerCard[] = [
     workshopDay: undefined,
     workshopDuration: undefined,
     frontImage: "/speakers/reshma-front.png",
+    frontImageLight: "/speakers/reshma-front-light.png",
     backImage: "/speakers/reshma-back.svg",
+    backImageLight: "/speakers/reshma-back-light.svg",
     photo: "/speakers/reshma-g-v-s.jpg",
     photoAlt: "Reshma G.V.S.",
     photoPosition: "45% 25%",
@@ -94,6 +101,8 @@ function SpeakerLanyard({
 }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
+  const { theme } = useTheme();
+  const isLight = theme === "light";
 
   useEffect(() => {
     const el = stageRef.current;
@@ -111,6 +120,15 @@ function SpeakerLanyard({
   const hasWorkshopSchedule =
     Boolean(speaker.workshopDay) && Boolean(speaker.workshopDuration);
 
+  const frontImage =
+    isLight && speaker.frontImageLight
+      ? speaker.frontImageLight
+      : speaker.frontImage;
+  const backImage =
+    isLight && speaker.backImageLight
+      ? speaker.backImageLight
+      : (speaker.backImage ?? speaker.frontImage);
+
   return (
     <article className="flex h-full flex-col gap-5">
       <div
@@ -119,18 +137,19 @@ function SpeakerLanyard({
       >
         {active ? (
           <Lanyard
-            frontImage={speaker.frontImage}
-            backImage={speaker.backImage ?? speaker.frontImage}
+            key={`${speaker.id}-${theme}`}
+            frontImage={frontImage}
+            backImage={backImage}
             strapImage="/speakers/strap.svg"
             imageFit={speaker.imageFit ?? "cover"}
-            cardColor="#12081c"
+            cardColor={isLight ? "#e5f2fb" : "#08121f"}
             orientation="portrait"
             finish={speaker.finish ?? "glossy"}
             cornerRadius={0.35}
             size={0.62}
             anchor="center"
             strapLength={0.38}
-            strapColor="#5f279e"
+            strapColor={isLight ? "#00629b" : "#7dd3fc"}
             strapWidth={0.7}
             metal="silver"
             gravity={1}
@@ -145,7 +164,7 @@ function SpeakerLanyard({
             <div className="h-44 w-32 animate-pulse rounded-2xl border border-hairline bg-raised/60" />
           </div>
         )}
-        <p className="pointer-events-none absolute bottom-3 left-0 right-0 text-center text-[10px] uppercase tracking-[0.18em] text-mute">
+        <p className="pointer-events-none absolute bottom-3 left-0 right-0 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-mist/80">
           Drag · click to flip
         </p>
       </div>
@@ -168,17 +187,25 @@ function SpeakerLanyard({
           <div className="min-w-0 flex-1">
             {speaker.tag ? (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="glass-surface-lite inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-lilac">
+                <span
+                  className={`glass-surface-lite inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                    isLight ? "text-[#00629b]" : "text-sky-300"
+                  }`}
+                >
                   {speaker.tag}
                 </span>
                 {hasWorkshopSchedule ? (
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-mute">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-mute">
                     {speaker.workshopDay} · {speaker.workshopDuration}
                   </span>
                 ) : null}
               </div>
             ) : (
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-lilac sm:tracking-[0.18em]">
+              <p
+                className={`text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] ${
+                  isLight ? "text-[#00629b]" : "text-sky-300"
+                }`}
+              >
                 {speaker.badge}
               </p>
             )}
@@ -186,7 +213,7 @@ function SpeakerLanyard({
             <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-mist sm:text-[1.75rem]">
               {speaker.name}
             </h3>
-            <p className="mt-1 text-sm text-dusk">{speaker.role}</p>
+            <p className="mt-1 text-sm font-medium text-mist/80">{speaker.role}</p>
           </div>
         </div>
 

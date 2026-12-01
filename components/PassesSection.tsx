@@ -140,6 +140,14 @@ export function PassesSection() {
                     <Check className="h-4 w-4 text-lilac shrink-0" aria-hidden="true" />
                     <span>Official Participation Certificate</span>
                   </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="h-4 w-4 text-lilac shrink-0" aria-hidden="true" />
+                    <span>Sticker sheets</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="h-4 w-4 text-lilac shrink-0" aria-hidden="true" />
+                    <span>Notion exclusive goodies</span>
+                  </li>
                 </ul>
               </div>
 

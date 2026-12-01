@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e5f2fb"/>
+      <stop offset="1" stop-color="#f3f9fd"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="900" rx="48" fill="url(#bg)"/>
+  <rect x="56" y="72" width="528" height="5" rx="2.5" fill="#00629b"/>
+  <text x="56" y="124" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#00629b">WORKSHOP</text>
+  <text x="56" y="176" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#0b1f33">Notion Made Easy</text>
+
+  <text x="56" y="226" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#00629b">ABOUT THE WORKSHOP</text>
+  <text x="56" y="262" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">A beginner-friendly workshop on</text>
+  <text x="56" y="300" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">using Notion to organize your</text>
+  <text x="56" y="338" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">academic, personal and</text>
+  <text x="56" y="376" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">professional life: dashboards,</text>
+  <text x="56" y="414" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">tasks, templates, databases,</text>
+  <text x="56" y="452" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">Notion AI and productivity hacks.</text>
+
+  <text x="56" y="530" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#00629b">ABOUT THE SPEAKER</text>
+  <text x="56" y="572" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#355872">AI Developer and Notion Campus</text>
+  <text x="56" y="610" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#355872">Leader with experience in Agentic</text>
+  <text x="56" y="648" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#355872">AI workflows and product</text>
+  <text x="56" y="686" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#355872">development. She has led student</text>
+  <text x="56" y="724" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#355872">communities and organized</text>
+  <text x="56" y="762" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#355872">workshops promoting productivity</text>
+  <text x="56" y="800" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#355872">through Notion.</text>
+</svg>

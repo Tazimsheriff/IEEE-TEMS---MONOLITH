@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900" fill="none">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="640" y2="900" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#12081c"/>
-      <stop offset="1" stop-color="#1e0f32"/>
+      <stop stop-color="#08121f"/>
+      <stop offset="1" stop-color="#0d1a2a"/>
     </linearGradient>
   </defs>
   <rect width="640" height="900" rx="48" fill="url(#bg)"/>
-  <rect x="56" y="72" width="528" height="4" rx="2" fill="#9867e1"/>
-  <text x="320" y="140" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#9867e1">SPEAKER PASS</text>
-  <text x="320" y="210" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#f8f8ff">Mr. Thiyaga B</text>
-  <text x="320" y="265" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#c9b8e0">Industry Speaker &#183; Day 1</text>
+  <rect x="56" y="72" width="528" height="5" rx="2.5" fill="#7dd3fc"/>
+  <text x="320" y="142" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="#7dd3fc">SPEAKER PASS</text>
+  <text x="320" y="214" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="700" fill="#ffffff">Mr. Thiyaga B</text>
+  <text x="320" y="268" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#e0f2fe">Industry Speaker · Day 1</text>
 
-  <text x="80" y="360" font-family="Inter, Arial, sans-serif" font-size="14" letter-spacing="3" fill="#9867e1">ROLE</text>
-  <text x="80" y="400" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#f8f8ff">AVP</text>
+  <text x="80" y="360" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#7dd3fc">ROLE</text>
+  <text x="80" y="404" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">AVP</text>
 
-  <text x="80" y="470" font-family="Inter, Arial, sans-serif" font-size="14" letter-spacing="3" fill="#9867e1">COMPANY</text>
-  <text x="80" y="510" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#f8f8ff">CaratLane</text>
-  <text x="80" y="545" font-family="Inter, Arial, sans-serif" font-size="18" fill="#958e9d">A TATA Product</text>
+  <text x="80" y="474" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#7dd3fc">COMPANY</text>
+  <text x="80" y="518" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">CaratLane</text>
+  <text x="80" y="556" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#b6d4ea">A TATA Product</text>
 
-  <text x="80" y="620" font-family="Inter, Arial, sans-serif" font-size="14" letter-spacing="3" fill="#9867e1">ABOUT</text>
-  <text x="80" y="665" font-family="Inter, Arial, sans-serif" font-size="18" fill="#ccc3d3">Bridging engineering, product, and</text>
-  <text x="80" y="695" font-family="Inter, Arial, sans-serif" font-size="18" fill="#ccc3d3">management. At MONOLITH he shares</text>
-  <text x="80" y="725" font-family="Inter, Arial, sans-serif" font-size="18" fill="#ccc3d3">lessons on leadership, student projects</text>
-  <text x="80" y="755" font-family="Inter, Arial, sans-serif" font-size="18" fill="#ccc3d3">to startups, and engineers as</text>
-  <text x="80" y="785" font-family="Inter, Arial, sans-serif" font-size="18" fill="#ccc3d3">decision-makers.</text>
+  <text x="80" y="630" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#7dd3fc">ABOUT</text>
+  <text x="80" y="678" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" fill="#d7ebf7">Bridging engineering, product, and</text>
+  <text x="80" y="712" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" fill="#d7ebf7">management. At MONOLITH he shares</text>
+  <text x="80" y="746" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" fill="#d7ebf7">lessons on leadership, student projects</text>
+  <text x="80" y="780" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" fill="#d7ebf7">to startups, and engineers as</text>
+  <text x="80" y="814" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" fill="#d7ebf7">decision-makers.</text>
 </svg>
