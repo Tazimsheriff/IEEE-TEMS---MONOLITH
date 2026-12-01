@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { EVENT } from "@/data/event";
 
-export const alt = "MONOLITH — 21-22 December 2026";
+export const alt = "MONOLITH — 22-23 December 2026";
 export const size = {
   width: 1200,
   height: 630,

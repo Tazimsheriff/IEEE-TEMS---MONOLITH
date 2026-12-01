@@ -177,9 +177,13 @@ html {
     visibility 0s linear 0s;
 }
 
+.nav-auto-hide.is-hidden,
+.nav-auto-hide.is-hidden * {
+  pointer-events: none;
+}
+
 .nav-auto-hide.is-hidden {
   visibility: hidden;
-  pointer-events: none;
   transform: translateY(-120%);
   opacity: 0;
   transition:
@@ -346,6 +350,14 @@ body {
   background: rgba(76, 29, 149, 0.08);
   border-color: var(--border-strong);
   color: var(--brand-deep);
+}
+
+.sponsor-logo-invert-dark {
+  filter: invert(1);
+}
+
+[data-theme="light"] .sponsor-logo-invert-dark {
+  filter: none;
 }
 
 /* Wordmark — bright #9867e1 → #5f279e, high contrast for readability */

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FocusEvent } from "react";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
@@ -9,7 +9,8 @@ import SquishSwitch from "@/components/SquishSwitch.jsx";
 export const NAV_SHOW_ON_SCROLL_UP = true;
 
 const SCROLL_HIDE_THRESHOLD = 24;
-const SCROLL_DIRECTION_HYSTERESIS = 6;
+const SCROLL_DOWN_HYSTERESIS = 6;
+const SCROLL_UP_HYSTERESIS = 10;
 
 const NAV_LINKS = [
   { href: "#about", label: "About" },
@@ -21,23 +22,56 @@ const NAV_LINKS = [
   { href: "#faq", label: "FAQ" },
 ];
 
+function getDocumentScrollTop(): number {
+  return (
+    document.scrollingElement?.scrollTop ??
+    window.scrollY ??
+    document.documentElement.scrollTop ??
+    0
+  );
+}
+
+function getRelevantScrollTop(target: EventTarget | null): number | null {
+  if (
+    !target ||
+    target === document ||
+    target === window ||
+    target === document.scrollingElement ||
+    target === document.documentElement ||
+    target === document.body
+  ) {
+    return getDocumentScrollTop();
+  }
+
+  if (target instanceof Element) {
+    if (target.closest('[role="dialog"]')) return null;
+    const isPrimaryVerticalScroller =
+      getDocumentScrollTop() === 0 &&
+      target.scrollHeight > target.clientHeight + 50 &&
+      target.clientHeight >= window.innerHeight * 0.5;
+    return isPrimaryVerticalScroller ? target.scrollTop : null;
+  }
+
+  return null;
+}
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hiddenByScroll, setHiddenByScroll] = useState(false);
   const [focusWithin, setFocusWithin] = useState(false);
+  const pointerActiveRef = useRef(false);
   const shouldReduceMotion = useReducedMotion();
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     let rafId = 0;
-    let lastY = window.scrollY;
+    let lastY = getDocumentScrollTop();
     let anchorY = lastY;
-    let lastDir = 0; // 1 = down, -1 = up, 0 = none
+    let lastDir = 0;
+    let pendingTarget: EventTarget | null = document;
 
-    const updateFromScroll = () => {
-      rafId = 0;
-      const y = window.scrollY;
+    const applyScroll = (y: number, isInitial: boolean) => {
       setScrolled(y > SCROLL_HIDE_THRESHOLD);
 
       if (y <= SCROLL_HIDE_THRESHOLD) {
@@ -45,6 +79,14 @@ export function Navbar() {
         lastY = y;
         anchorY = y;
         lastDir = 0;
+        return;
+      }
+
+      if (isInitial) {
+        setHiddenByScroll(true);
+        lastY = y;
+        anchorY = y;
+        lastDir = 1;
         return;
       }
 
@@ -56,11 +98,11 @@ export function Navbar() {
           lastDir = dir;
         }
         const excursion = y - anchorY;
-        if (excursion >= SCROLL_DIRECTION_HYSTERESIS) {
+        if (excursion >= SCROLL_DOWN_HYSTERESIS) {
           setHiddenByScroll(true);
         } else if (
           NAV_SHOW_ON_SCROLL_UP &&
-          excursion <= -SCROLL_DIRECTION_HYSTERESIS
+          excursion <= -SCROLL_UP_HYSTERESIS
         ) {
           setHiddenByScroll(false);
         }
@@ -69,15 +111,52 @@ export function Navbar() {
       lastY = y;
     };
 
-    const onScroll = () => {
+    const onScroll = (event: Event) => {
+      const candidate = getRelevantScrollTop(event.target);
+      if (candidate === null) return;
+      pendingTarget = event.target;
       if (rafId !== 0) return;
-      rafId = window.requestAnimationFrame(updateFromScroll);
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const y = getRelevantScrollTop(pendingTarget) ?? getDocumentScrollTop();
+        applyScroll(y, false);
+      });
     };
 
-    updateFromScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const onPointerDown = (event: PointerEvent) => {
+      pointerActiveRef.current = true;
+      const target = event.target;
+      if (
+        !(target instanceof Element) ||
+        !target.closest("header.nav-auto-hide")
+      ) {
+        setFocusWithin(false);
+      }
+    };
+
+    const onKeyDown = () => {
+      pointerActiveRef.current = false;
+    };
+
+    // Initialise synchronously after mount so restored scroll offsets hide immediately.
+    rafId = window.requestAnimationFrame(() => {
+      rafId = 0;
+      applyScroll(getDocumentScrollTop(), true);
+    });
+
+    document.addEventListener("scroll", onScroll, {
+      capture: true,
+      passive: true,
+    });
+    document.addEventListener("pointerdown", onPointerDown, { capture: true });
+    document.addEventListener("keydown", onKeyDown, { capture: true });
+
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("scroll", onScroll, { capture: true });
+      document.removeEventListener("pointerdown", onPointerDown, {
+        capture: true,
+      });
+      document.removeEventListener("keydown", onKeyDown, { capture: true });
       if (rafId !== 0) window.cancelAnimationFrame(rafId);
     };
   }, []);
@@ -96,8 +175,22 @@ export function Navbar() {
     };
   }, [open]);
 
-  const handleFocusCapture = () => {
-    setFocusWithin(true);
+  const handleFocusCapture = (event: FocusEvent<HTMLElement>) => {
+    const isFocusVisible =
+      event.target instanceof Element &&
+      (() => {
+        try {
+          return event.target.matches(":focus-visible");
+        } catch {
+          return false;
+        }
+      })();
+
+    if (!pointerActiveRef.current || isFocusVisible) {
+      setFocusWithin(true);
+    } else {
+      setFocusWithin(false);
+    }
   };
 
   const handleBlurCapture = (event: FocusEvent<HTMLElement>) => {
@@ -113,8 +206,9 @@ export function Navbar() {
       inert={isHidden}
       onFocusCapture={handleFocusCapture}
       onBlurCapture={handleBlurCapture}
-      className={`nav-safe-top nav-auto-hide pointer-events-none fixed inset-x-0 top-0 z-[200] px-3 sm:px-5 ${isHidden ? "is-hidden" : ""
-        }`}
+      className={`nav-safe-top nav-auto-hide pointer-events-none fixed inset-x-0 top-0 z-[200] px-3 sm:px-5 ${
+        isHidden ? "is-hidden" : ""
+      }`}
     >
       <a
         href="#main-content"
@@ -124,8 +218,9 @@ export function Navbar() {
       </a>
 
       <div
-        className={`nav-gradient-pill pointer-events-auto mx-auto flex w-full max-w-6xl items-center gap-2 rounded-full px-2.5 py-1.5 sm:px-4 sm:py-2 ${scrolled ? "is-scrolled" : ""
-          }`}
+        className={`nav-gradient-pill pointer-events-auto mx-auto flex w-full max-w-6xl items-center gap-2 rounded-full px-2.5 py-1.5 sm:px-4 sm:py-2 ${
+          scrolled ? "is-scrolled" : ""
+        }`}
       >
         <nav
           aria-label="Primary"

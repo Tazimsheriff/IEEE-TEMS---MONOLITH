@@ -12,8 +12,8 @@ const TABS: {
   shortLabel: string;
   date: string;
 }[] = [
-  { key: "day1", label: "Day 01 — Summit", shortLabel: "Day 1", date: "21 Dec" },
-  { key: "day2", label: "Day 02 — Sprint", shortLabel: "Day 2", date: "22 Dec" },
+  { key: "day1", label: "Day 01 — Summit", shortLabel: "Day 1", date: "22 Dec" },
+  { key: "day2", label: "Day 02 — Sprint", shortLabel: "Day 2", date: "23 Dec" },
 ];
 
 export function ScheduleSection() {

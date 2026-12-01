@@ -73,11 +73,11 @@ export interface EventConfig {
 
 export const EVENT: EventConfig = {
   EVENT_DATES: {
-    day1: "Monday 21 December 2026",
-    day2: "Tuesday 22 December 2026",
-    shortRange: "21-22 December 2026",
+    day1: "Tuesday 22 December 2026",
+    day2: "Wednesday 23 December 2026",
+    shortRange: "22-23 December 2026",
   },
-  EVENT_START_ISO: "2026-12-21T09:00:00+05:30",
+  EVENT_START_ISO: "2026-12-22T09:00:00+05:30",
   // TODO: Replace with confirmed venue once finalised; displays DEFAULT_VENUE when empty or unset.
   VENUE: DEFAULT_VENUE,
   REG_URLS: {
@@ -134,7 +134,7 @@ export const DAYS_COPY = {
   connector: "Problem statements are released on Day 1.",
   day1: {
     label: "Day 1",
-    date: "21 December",
+    date: "22 December",
     title: "Management Summit",
     theme: "Lead. Debate. Build.",
     tagline: "Where management meets technology.",
@@ -158,7 +158,7 @@ export const DAYS_COPY = {
   },
   day2: {
     label: "Day 2",
-    date: "22 December",
+    date: "23 December",
     title: "6 Hour Sprintathon",
     description:
       "Teams of 2-4 build a working solution to a problem statement. Open to all engineering students.",
@@ -272,7 +272,7 @@ export const PASSES_DATA: PassOption[] = [
     name: "Day 1 only",
     price: "₹100",
     subtitle: "Management Summit",
-    detail: "Monday 21 December 2026",
+    detail: "Tuesday 22 December 2026",
     buttonLabel: "Register for Day 1",
     urlKey: "day1",
   },
@@ -281,7 +281,7 @@ export const PASSES_DATA: PassOption[] = [
     name: "Day 2 only",
     price: "₹150",
     subtitle: "Sprintathon",
-    detail: "Tuesday 22 December 2026. Teams register together.",
+    detail: "Wednesday 23 December 2026. 6-hour build sprint.",
     buttonLabel: "Register for Day 2",
     urlKey: "day2",
   },
@@ -290,7 +290,7 @@ export const PASSES_DATA: PassOption[] = [
     name: "Both days",
     price: "₹200",
     subtitle: "Management Summit and Sprintathon",
-    detail: "21 and 22 December 2026",
+    detail: "22 and 23 December 2026",
     badge: "Best value, saves ₹50",
     buttonLabel: "Register for both days",
     urlKey: "full",
@@ -345,18 +345,28 @@ export interface PartnerSlot {
   id: string;
   name: string;
   tier: "title" | "gold" | "silver" | "partner";
+  tierLabel?: string;
   logo?: string;
+  logoAlt?: string;
+  logoWidth?: number;
+  logoHeight?: number;
+  invertInDark?: boolean;
   href?: string;
 }
 
-/** Placeholder slots — swap names/logos when sponsorships lock in. */
+/** Title sponsor slot. */
 export const SPONSORS: PartnerSlot[] = [
-  { id: "title-1", name: "Title Sponsor", tier: "title" },
-  { id: "gold-1", name: "Gold Sponsor", tier: "gold" },
-  { id: "gold-2", name: "Gold Sponsor", tier: "gold" },
-  { id: "silver-1", name: "Silver Sponsor", tier: "silver" },
-  { id: "silver-2", name: "Silver Sponsor", tier: "silver" },
-  { id: "silver-3", name: "Silver Sponsor", tier: "silver" },
+  {
+    id: "title-1",
+    name: "Notion",
+    tier: "title",
+    tierLabel: "Title Sponsor",
+    logo: "/sponsors/notion.png",
+    logoAlt: "Notion, Title Sponsor",
+    logoWidth: 468,
+    logoHeight: 171,
+    invertInDark: true,
+  },
 ];
 
 export const PARTNERS: PartnerSlot[] = [

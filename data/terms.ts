@@ -14,7 +14,7 @@ export interface TermsContent {
 export const TERMS_CONTENT: TermsContent = {
   title: "Terms & Conditions",
   intro:
-    "MONOLITH · 21-22 December 2026 · organised by IEEE TEMS Sairam Chapter. Please read all of the following before registering.",
+    "MONOLITH · 22-23 December 2026 · organised by IEEE TEMS Sairam Chapter. Please read all of the following before registering.",
   sections: [
     {
       heading: "Registration and Fees",
@@ -33,8 +33,8 @@ export const TERMS_CONTENT: TermsContent = {
       clauses: [
         "Eligibility is as stated on the MONOLITH website. The Sprintathon is open to all engineering students.",
         "Participants must carry a valid college ID card, which may be checked at entry.",
-        "Day 1 pitch teams must have 3-4 members. Day 2 Sprintathon teams must have 2-4 members, and every Sprintathon team must include at least one woman member.",
-        "Teams that do not meet the size or composition rules may be asked to change their team or may be disqualified. Team changes after registration need the organisers' approval.",
+        "Day 1 pitch teams must have 3-4 members. Day 2 Sprintathon teams must have 2-4 members.",
+        "Teams that do not meet the size rules may be asked to change their team or may be disqualified. Team changes after registration need the organisers' approval.",
       ],
     },
     {

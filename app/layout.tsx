@@ -51,14 +51,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "MONOLITH — Two-Day Student Technology Festival",
     description:
-      `Lead on Day 1, build on Day 2. Management Summit and Sprintathon on 21-22 December 2026, organised by ${EVENT.ORGANISER}.`,
+      `Lead on Day 1, build on Day 2. Management Summit and Sprintathon on ${EVENT.EVENT_DATES.shortRange}, organised by ${EVENT.ORGANISER}.`,
     type: "website",
     locale: "en_IN",
     siteName: "MONOLITH",
   },
   twitter: {
     card: "summary_large_image",
-    title: "MONOLITH — 21-22 December 2026",
+    title: `MONOLITH — ${EVENT.EVENT_DATES.shortRange}`,
     description:
       `A two-day student technology festival by ${EVENT.ORGANISER}. Lead on Day 1, build on Day 2.`,
   },
@@ -71,7 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-theme="dark"
       suppressHydrationWarning
       className={cn(
-        "h-full antialiased font-sans",
+        "min-h-full antialiased font-sans",
         instrumentSans.variable,
         newsreader.variable,
       )}

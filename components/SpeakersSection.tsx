@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -18,11 +19,20 @@ type SpeakerCard = {
   name: string;
   role: string;
   badge: string;
+  tag?: string;
+  workshopDay?: string;
+  workshopDuration?: string;
   frontImage: string;
   backImage?: string;
+  photo?: string;
+  photoAlt?: string;
+  photoPosition?: string;
   imageFit?: "cover" | "contain";
   finish?: "glossy" | "matte" | "holographic" | "metallic";
   topics?: string[];
+  workshopTitle?: string;
+  workshopDescription?: string;
+  bio?: string;
   featured?: boolean;
 };
 
@@ -44,12 +54,26 @@ const SPEAKERS: SpeakerCard[] = [
     featured: true,
   },
   {
-    id: "tba-1",
-    name: "To be added",
-    role: "Speaker slot · Details coming soon",
-    badge: "Speaker 02",
-    frontImage: "/speakers/tba-1.svg",
-    finish: "matte",
+    id: "reshma-g-v-s",
+    name: "Ms. Reshma G.V.S.",
+    role: "AI Developer & Notion Campus Leader",
+    badge: "Workshop",
+    tag: "Workshop",
+    // Set both once confirmed to render "<WORKSHOP_DAY> · <DURATION>" on the badge info.
+    workshopDay: undefined,
+    workshopDuration: undefined,
+    frontImage: "/speakers/reshma-front.png",
+    backImage: "/speakers/reshma-back.svg",
+    photo: "/speakers/reshma-g-v-s.jpg",
+    photoAlt: "Reshma G.V.S.",
+    photoPosition: "45% 25%",
+    imageFit: "cover",
+    finish: "glossy",
+    workshopTitle: "Notion Made Easy",
+    workshopDescription:
+      "A beginner-friendly workshop on using Notion to organize your academic, personal and professional life: dashboards, tasks, templates, databases, Notion AI and productivity hacks.",
+    bio: "AI Developer and Notion Campus Leader with experience in Agentic AI workflows and product development. She has led student communities and organized workshops promoting productivity through Notion.",
+    featured: true,
   },
   {
     id: "tba-2",
@@ -84,8 +108,11 @@ function SpeakerLanyard({
     return () => io.disconnect();
   }, []);
 
+  const hasWorkshopSchedule =
+    Boolean(speaker.workshopDay) && Boolean(speaker.workshopDuration);
+
   return (
-    <article className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
+    <article className="flex h-full flex-col gap-5">
       <div
         ref={stageRef}
         className="relative h-[340px] w-full overflow-hidden rounded-2xl border border-hairline bg-deep/40 sm:h-[400px]"
@@ -123,22 +150,70 @@ function SpeakerLanyard({
         </p>
       </div>
 
-      <div>
-        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-lilac sm:tracking-[0.18em]">
-          {speaker.badge}
-        </p>
-        <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-mist sm:text-3xl">
-          {speaker.name}
-        </h3>
-        <p className="mt-1 text-sm text-dusk">{speaker.role}</p>
+      <div className="flex flex-1 flex-col">
+        <div className="flex items-start gap-4">
+          {speaker.photo ? (
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-hairline bg-raised/60 sm:h-[72px] sm:w-[72px]">
+              <Image
+                src={speaker.photo}
+                alt={speaker.photoAlt ?? speaker.name}
+                fill
+                sizes="(max-width: 640px) 64px, 72px"
+                className="object-cover"
+                style={{ objectPosition: speaker.photoPosition ?? "45% 25%" }}
+              />
+            </div>
+          ) : null}
+
+          <div className="min-w-0 flex-1">
+            {speaker.tag ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="glass-surface-lite inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-lilac">
+                  {speaker.tag}
+                </span>
+                {hasWorkshopSchedule ? (
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-mute">
+                    {speaker.workshopDay} · {speaker.workshopDuration}
+                  </span>
+                ) : null}
+              </div>
+            ) : (
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-lilac sm:tracking-[0.18em]">
+                {speaker.badge}
+              </p>
+            )}
+
+            <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-mist sm:text-[1.75rem]">
+              {speaker.name}
+            </h3>
+            <p className="mt-1 text-sm text-dusk">{speaker.role}</p>
+          </div>
+        </div>
+
         {speaker.topics ? (
-          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-hairline pt-4">
             {speaker.topics.map((topic) => (
               <li key={topic} className="text-sm text-mute">
                 {topic}
               </li>
             ))}
           </ul>
+        ) : null}
+
+        {speaker.workshopTitle && speaker.workshopDescription ? (
+          <div className="mt-5 space-y-3 border-t border-hairline pt-4">
+            <p className="font-display text-base font-semibold text-mist">
+              {speaker.workshopTitle}
+            </p>
+            <p className="text-sm leading-relaxed text-dusk">
+              {speaker.workshopDescription}
+            </p>
+            {speaker.bio ? (
+              <p className="text-sm leading-relaxed text-mute">
+                {speaker.bio}
+              </p>
+            ) : null}
+          </div>
         ) : null}
       </div>
     </article>
@@ -175,21 +250,24 @@ export function SpeakersSection() {
         </p>
       </motion.div>
 
-      <div className="heading-gap flex flex-col gap-8">
-        {featuredSpeakers.map((speaker) => (
-          <motion.div
-            key={speaker.id}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5 }}
-          >
-            <SpeakerLanyard
-              speaker={speaker}
-              enableIntro={!shouldReduceMotion}
-            />
-          </motion.div>
-        ))}
+      <div className="heading-gap flex flex-col gap-10">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-8">
+          {featuredSpeakers.map((speaker, idx) => (
+            <motion.div
+              key={speaker.id}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : idx * 0.06 }}
+              className="flex"
+            >
+              <SpeakerLanyard
+                speaker={speaker}
+                enableIntro={!shouldReduceMotion}
+              />
+            </motion.div>
+          ))}
+        </div>
 
         {upcomingSpeakers.length > 0 ? (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

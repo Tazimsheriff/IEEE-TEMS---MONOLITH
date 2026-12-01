@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { EVENT } from "@/data/event";
 import Counter from "@/components/Counter.jsx";
 
-const TARGET_TIMESTAMP_ISO = EVENT.EVENT_START_ISO || "2026-12-21T09:00:00+05:30";
+const TARGET_TIMESTAMP_ISO = EVENT.EVENT_START_ISO || "2026-12-22T09:00:00+05:30";
 
 interface TimeLeft {
   days: number;
@@ -95,7 +95,7 @@ export function Countdown() {
           MONOLITH is live
         </p>
         <p className="mt-1 text-[11px] font-medium text-lilac sm:text-xs">
-          21–22 December 2026 · Started 9:00 AM IST
+          22–23 December 2026 · Started 9:00 AM IST
         </p>
       </div>
     );
@@ -111,7 +111,7 @@ export function Countdown() {
   return (
     <div
       className="countdown-row"
-      aria-label="Countdown to MONOLITH on 21 December 2026 at 9:00 AM IST"
+      aria-label="Countdown to MONOLITH on 22 December 2026 at 9:00 AM IST"
     >
       {cells.map((cell) => (
         <div

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import LogoLoop, { type LogoItem } from "@/components/LogoLoop";
@@ -10,45 +11,34 @@ import {
 } from "@/data/event";
 
 const TIER_LABEL: Record<PartnerSlot["tier"], string> = {
-  title: "Title",
+  title: "Title Sponsor",
   gold: "Gold",
   silver: "Silver",
   partner: "Partner",
 };
 
-function PartnerCard({
-  slot,
-  large,
-}: {
-  slot: PartnerSlot;
-  large?: boolean;
-}) {
+function PartnerCard({ slot }: { slot: PartnerSlot }) {
+  const tierText = slot.tierLabel ?? TIER_LABEL[slot.tier];
   const inner = (
-    <div
-      className={`flex flex-col items-center justify-center gap-1.5 border border-hairline bg-raised/40 text-center transition-colors hover:border-lilac/40 ${slot.logo
-          ? large
-            ? "min-h-[100px] px-6 py-5 sm:min-h-[112px]"
-            : "min-h-[82px] px-4 py-4 sm:min-h-[90px]"
-          : "px-4 py-4"
-        }`}
-    >
+    <div className="glass-panel flex min-h-[156px] flex-col items-center justify-center gap-3 rounded-[14px] px-8 py-7 text-center transition-colors hover:border-lilac/40 sm:min-h-[172px]">
       {slot.logo ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           src={slot.logo}
-          alt={slot.name}
-          className={`object-contain opacity-90 ${large ? "h-14 sm:h-16" : "h-10 sm:h-12"}`}
+          alt={slot.logoAlt ?? slot.name}
+          width={slot.logoWidth ?? 468}
+          height={slot.logoHeight ?? 171}
+          sizes="(max-width: 640px) 75vw, 280px"
+          className={`h-16 w-auto object-contain opacity-95 sm:h-[76px] ${
+            slot.invertInDark ? "sponsor-logo-invert-dark" : ""
+          }`.trim()}
         />
       ) : (
-        <span
-          className={`font-display font-semibold tracking-tight text-mist ${large ? "text-lg sm:text-xl" : "text-sm sm:text-base"
-            }`}
-        >
+        <span className="font-display text-lg font-semibold tracking-tight text-mist sm:text-xl">
           {slot.name}
         </span>
       )}
       <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-lilac">
-        {TIER_LABEL[slot.tier]}
+        {tierText}
       </span>
     </div>
   );
@@ -94,9 +84,7 @@ function communityLogoItem(slot: PartnerSlot): LogoItem {
 
 export function SponsorsPartnersSection() {
   const shouldReduceMotion = useReducedMotion();
-  const title = SPONSORS.filter((s) => s.tier === "title");
-  const gold = SPONSORS.filter((s) => s.tier === "gold");
-  const silver = SPONSORS.filter((s) => s.tier === "silver");
+  const titleSponsors = SPONSORS.filter((s) => s.tier === "title");
 
   const communityLogos = useMemo(
     () => COMMUNITY_PARTNERS.map(communityLogoItem),
@@ -128,49 +116,21 @@ export function SponsorsPartnersSection() {
           </p>
         </motion.div>
 
-        <div className="heading-gap space-y-6 sm:space-y-8">
-          {title.length > 0 ? (
-            <div>
-              <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-mute">
-                Title sponsor
-              </p>
-              <div className="grid max-w-xl grid-cols-1 gap-4">
-                {title.map((slot) => (
-                  <PartnerCard key={slot.id} slot={slot} large />
-                ))}
-              </div>
+        {titleSponsors.length > 0 ? (
+          <div className="heading-gap flex flex-col items-center text-center">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-mute">
+              Title sponsor
+            </p>
+            <div className="w-full max-w-[360px]">
+              {titleSponsors.map((slot) => (
+                <PartnerCard key={slot.id} slot={slot} />
+              ))}
             </div>
-          ) : null}
-
-          {gold.length > 0 ? (
-            <div>
-              <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-mute">
-                Gold
-              </p>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {gold.map((slot) => (
-                  <PartnerCard key={slot.id} slot={slot} large />
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          {silver.length > 0 ? (
-            <div>
-              <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-mute">
-                Silver
-              </p>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-                {silver.map((slot) => (
-                  <PartnerCard key={slot.id} slot={slot} />
-                ))}
-              </div>
-            </div>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
       </div>
 
-      <div className="mt-8 sm:mt-10">
+      <div className="mt-10 sm:mt-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-8">
           <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-mute">
             Community partners

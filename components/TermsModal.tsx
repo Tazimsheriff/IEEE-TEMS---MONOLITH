@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { GlassModal } from "@/components/GlassModal";
+import { EVENT } from "@/data/event";
 import { PASS_FORMS, type PassKey } from "@/data/passes";
 import { TERMS_CONTENT } from "@/data/terms";
 
@@ -115,7 +116,7 @@ function TermsModalBody({
             </p>
           ) : (
             <p className="mt-1 text-xs text-dusk sm:text-sm">
-              MONOLITH · 21-22 December 2026
+              MONOLITH · {EVENT.EVENT_DATES.shortRange}
             </p>
           )}
         </div>
