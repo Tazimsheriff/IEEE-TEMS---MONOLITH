@@ -79,7 +79,16 @@ export async function joinWaitlist(formData: FormData): Promise<WaitlistResult> 
       };
     }
 
-    console.error("[waitlist] insert failed:", error.message);
+    console.error("[waitlist] insert failed:", error.code, error.message);
+    if (error.code === "42501") {
+      return {
+        ok: false,
+        field: "form",
+        error:
+          "Waitlist database permissions are not set. Re-run supabase/waitlist.sql in the Supabase SQL Editor.",
+      };
+    }
+
     return {
       ok: false,
       field: "form",

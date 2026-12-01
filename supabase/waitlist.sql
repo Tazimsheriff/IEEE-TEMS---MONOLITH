@@ -1,4 +1,4 @@
--- Run once in the Supabase SQL Editor.
+-- Run this in the Supabase SQL Editor (safe to re-run).
 
 create table if not exists public.waitlist (
   id bigint generated always as identity primary key,
@@ -10,16 +10,24 @@ create table if not exists public.waitlist (
   created_at timestamptz not null default now()
 );
 
+alter table public.waitlist
+  add column if not exists pass_interest text not null default 'both';
+
 create unique index if not exists waitlist_email_unique
   on public.waitlist (lower(email));
 
 alter table public.waitlist enable row level security;
 
+-- Publishable / anon clients need both GRANT + RLS policy.
+grant usage on schema public to anon, authenticated, service_role;
+grant insert on table public.waitlist to anon, authenticated, service_role;
+grant select on table public.waitlist to service_role;
+
 drop policy if exists "Anyone can join waitlist" on public.waitlist;
 create policy "Anyone can join waitlist"
   on public.waitlist
   for insert
-  to anon, authenticated
+  to public
   with check (true);
 
 drop policy if exists "No public waitlist reads" on public.waitlist;
@@ -28,6 +36,3 @@ create policy "No public waitlist reads"
   for select
   to anon, authenticated
   using (false);
-
-alter table public.waitlist
-  add column if not exists pass_interest text not null default 'both';

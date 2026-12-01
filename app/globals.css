@@ -666,6 +666,17 @@ html[data-modal-open] .scroll-top-fab {
   flex-direction: column;
 }
 
+.chapter-dialog.waitlist-dialog {
+  max-width: 420px;
+  max-height: min(85dvh, 640px);
+  flex-direction: column;
+  height: auto;
+}
+
+.chapter-dialog.waitlist-dialog .chapter-dialog-scroll {
+  max-height: min(85dvh, 640px);
+}
+
 .terms-shell {
   position: relative;
   z-index: 1;
