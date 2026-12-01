@@ -79,29 +79,24 @@ export function WaitlistModal({
     >
       <div className="chapter-dialog-scroll">
         {done ? (
-          <div className="mx-auto flex w-full max-w-sm flex-col items-center text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-lilac/35 bg-lilac/15">
-              <CheckCircle2 className="h-7 w-7 text-lilac" aria-hidden="true" />
+          <div className="waitlist-success">
+            <div className="waitlist-success__icon" aria-hidden="true">
+              <CheckCircle2 className="h-7 w-7" />
             </div>
-            <h2
-              id={titleId}
-              className="mt-4 font-display text-xl font-semibold tracking-tight text-mist sm:text-2xl"
-            >
+            <h2 id={titleId} className="waitlist-success__title">
               {WAITLIST_COPY.successTitle}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-dusk">
-              {WAITLIST_COPY.successBody}
-            </p>
+            <p className="waitlist-success__body">{WAITLIST_COPY.successBody}</p>
             <button
               type="button"
               onClick={onClose}
-              className="cta-primary mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full px-7 py-2.5 text-sm font-semibold"
+              className="cta-primary waitlist-success__done"
             >
               Done
             </button>
           </div>
         ) : (
-          <div className="mx-auto w-full max-w-sm">
+          <div className="waitlist-form">
             <p className="pr-8 text-[11px] font-semibold uppercase tracking-[0.16em] text-lilac">
               {activePass.label}
             </p>
