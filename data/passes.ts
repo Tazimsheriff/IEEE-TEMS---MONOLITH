@@ -5,18 +5,21 @@ export interface PassFormConfig {
   formUrl: string;
 }
 
+/** Single Monolith Registration Google Form for every pass. */
+export const REGISTRATION_FORM_URL = "https://forms.gle/yTYPw8efBLZV3MGh9";
+
 export const PASS_FORMS: Record<PassKey, PassFormConfig> = {
   day1: {
     label: "Day 1 · Management Summit",
-    formUrl: "https://forms.gle/REPLACE_DAY1", // TODO: Replace with Day 1 registration or payment form URL
+    formUrl: REGISTRATION_FORM_URL,
   },
   day2: {
     label: "Day 2 · Sprintathon",
-    formUrl: "https://forms.gle/REPLACE_DAY2", // TODO: Replace with Day 2 registration or payment form URL
+    formUrl: REGISTRATION_FORM_URL,
   },
   both: {
     label: "Both days · Management Summit and Sprintathon",
-    formUrl: "https://forms.gle/REPLACE_FULL", // TODO: Replace with Both Days registration or payment form URL
+    formUrl: REGISTRATION_FORM_URL,
   },
 };
 
