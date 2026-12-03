@@ -6,7 +6,6 @@ import { ArrowRight } from "lucide-react";
 import { GlassModal } from "@/components/GlassModal";
 import { EVENT } from "@/data/event";
 import { PASS_FORMS, type PassKey } from "@/data/passes";
-import { REGISTRATION_OPEN } from "@/data/registration";
 import { TERMS_CONTENT } from "@/data/terms";
 
 export type TermsModalMode = "gate" | "readonly";
@@ -18,8 +17,6 @@ export interface TermsModalProps {
   passKey?: PassKey | null;
   sessionKey?: number;
   returnFocusTarget?: HTMLElement | null;
-  /** Called after Terms acceptance when registration is closed (waitlist flow). */
-  onProceedToWaitlist?: (passKey: PassKey) => void;
 }
 
 interface TermsModalBodyProps {
@@ -27,7 +24,6 @@ interface TermsModalBodyProps {
   mode: TermsModalMode;
   passKey: PassKey | null;
   onClose: () => void;
-  onProceedToWaitlist?: (passKey: PassKey) => void;
 }
 
 function TermsModalBody({
@@ -35,7 +31,6 @@ function TermsModalBody({
   mode,
   passKey,
   onClose,
-  onProceedToWaitlist,
 }: TermsModalBodyProps) {
   const checkboxId = useId();
   const shouldReduceMotion = useReducedMotion();
@@ -228,39 +223,20 @@ function TermsModalBody({
                 }}
                 className="mt-4"
               >
-                {REGISTRATION_OPEN ? (
-                  <a
-                    href={activePass.formUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Register for ${activePass.label}`}
-                    onClick={onClose}
-                    className="cta-primary group flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-wider active:scale-[0.98]"
-                  >
-                    <span>Register</span>
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    aria-label={`Continue to waitlist for ${activePass.label}`}
-                    onClick={() => {
-                      const key = passKey ?? "both";
-                      onClose();
-                      onProceedToWaitlist?.(key);
-                    }}
-                    className="cta-primary group flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-wider active:scale-[0.98]"
-                  >
-                    <span>Register</span>
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </button>
-                )}
+                <a
+                  href={activePass.formUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Register for ${activePass.label}`}
+                  onClick={onClose}
+                  className="cta-primary group flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-wider active:scale-[0.98]"
+                >
+                  <span>Register</span>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </a>
               </motion.div>
             )}
           </>
@@ -287,7 +263,6 @@ export function TermsModal({
   passKey = "both",
   sessionKey = 0,
   returnFocusTarget,
-  onProceedToWaitlist,
 }: TermsModalProps) {
   const titleId = useId();
   const key = `${mode}-${passKey ?? "both"}-${sessionKey}`;
@@ -308,7 +283,6 @@ export function TermsModal({
         mode={mode}
         passKey={passKey}
         onClose={onClose}
-        onProceedToWaitlist={onProceedToWaitlist}
       />
     </GlassModal>
   );

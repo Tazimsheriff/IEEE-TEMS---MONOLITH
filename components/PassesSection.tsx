@@ -4,10 +4,8 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check, Zap } from "lucide-react";
 import { TermsModal, type TermsModalMode } from "@/components/TermsModal";
-import { WaitlistModal } from "@/components/WaitlistModal";
 import { PASSES_DATA, type PassOption } from "@/data/event";
 import { PASS_FORMS, type PassKey } from "@/data/passes";
-import { REGISTRATION_OPEN } from "@/data/registration";
 
 const PASS_KEY_MAP: Record<PassOption["urlKey"], PassKey> = {
   day1: "day1",
@@ -23,24 +21,11 @@ interface ModalState {
   triggerEl: HTMLElement | null;
 }
 
-interface WaitlistState {
-  open: boolean;
-  passKey: PassKey;
-  sessionKey: number;
-  triggerEl: HTMLElement | null;
-}
-
 export function PassesSection() {
   const shouldReduceMotion = useReducedMotion();
   const [modal, setModal] = useState<ModalState>({
     open: false,
     mode: "gate",
-    passKey: "both",
-    sessionKey: 0,
-    triggerEl: null,
-  });
-  const [waitlist, setWaitlist] = useState<WaitlistState>({
-    open: false,
     passKey: "both",
     sessionKey: 0,
     triggerEl: null,
@@ -70,23 +55,6 @@ export function PassesSection() {
     setModal((prev) => ({ ...prev, open: false }));
   };
 
-  const openWaitlist = (passKey: PassKey) => {
-    const triggerEl = modal.triggerEl;
-    // Let the terms dialog finish closing before opening waitlist.
-    window.setTimeout(() => {
-      setWaitlist((prev) => ({
-        open: true,
-        passKey,
-        sessionKey: prev.sessionKey + 1,
-        triggerEl,
-      }));
-    }, 220);
-  };
-
-  const closeWaitlist = () => {
-    setWaitlist((prev) => ({ ...prev, open: false }));
-  };
-
   const hasFullPass = PASS_FORMS.both.formUrl.trim().length > 0;
 
   return (
@@ -114,9 +82,7 @@ export function PassesSection() {
           Register for MONOLITH
         </h2>
         <p className="mt-3 text-sm sm:text-base text-dusk">
-          {REGISTRATION_OPEN
-            ? "Choose your pass and complete registration via Google Form. Fees are per person."
-            : "Choose your pass, accept the terms, then join the waitlist. We'll contact you as soon as registration opens."}
+          Choose your pass and complete registration via Google Form. Fees are per person.
         </p>
       </motion.div>
 
@@ -229,11 +195,7 @@ export function PassesSection() {
           onClick={(event) => openGate("both", event.currentTarget)}
           className="cta-primary group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full px-9 py-4 text-sm sm:text-base font-semibold uppercase tracking-wider active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <span>
-            {REGISTRATION_OPEN
-              ? "Register Now via Google Form"
-              : "Register Now"}
-          </span>
+          <span>Register Now via Google Form</span>
           <ArrowRight
             className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
             aria-hidden="true"
@@ -248,9 +210,7 @@ export function PassesSection() {
           >
             Terms &amp; Conditions
           </button>{" "}
-          {REGISTRATION_OPEN
-            ? "before registering."
-            : "before joining the waitlist."}
+          before registering.
         </p>
       </motion.div>
 
@@ -261,15 +221,6 @@ export function PassesSection() {
         passKey={modal.passKey}
         sessionKey={modal.sessionKey}
         returnFocusTarget={modal.triggerEl}
-        onProceedToWaitlist={openWaitlist}
-      />
-
-      <WaitlistModal
-        open={waitlist.open}
-        onClose={closeWaitlist}
-        passKey={waitlist.passKey}
-        sessionKey={waitlist.sessionKey}
-        returnFocusTarget={waitlist.triggerEl}
       />
     </section>
   );

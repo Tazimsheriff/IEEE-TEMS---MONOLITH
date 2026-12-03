@@ -83,8 +83,7 @@ export const EVENT: EventConfig = {
     shortRange: "22-23 December 2026",
   },
   EVENT_START_ISO: "2026-12-22T09:00:00+05:30",
-  // TODO: Replace with confirmed venue once finalised; displays DEFAULT_VENUE when empty or unset.
-  VENUE: DEFAULT_VENUE,
+  VENUE: "Apple Hall",
   REG_URLS: {
     day1: PASS_FORMS.day1.formUrl,
     day2: PASS_FORMS.day2.formUrl,
