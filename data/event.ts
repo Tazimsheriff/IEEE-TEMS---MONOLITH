@@ -175,7 +175,6 @@ export const DAYS_COPY = {
       "Teams of 2-4 build a working solution to a problem statement. Open to all engineering students.",
     passPrice: "₹150",
     rules: [
-      "Every team must include a girl teammate",
       "Bring your own laptop",
       "Any language, framework, AI tool or resource is allowed",
       "Each team demos to the judges",
