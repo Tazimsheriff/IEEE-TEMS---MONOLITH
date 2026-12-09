@@ -125,6 +125,7 @@ export const HERO_COPY = {
   subline: "A two-day technology festival. Lead on Day 1, build on Day 2.",
   primaryCta: "Register",
   secondaryCta: "See the schedule",
+  registrationEnds: "Registrations end 15 December",
 };
 
 export const ABOUT_COPY = {
