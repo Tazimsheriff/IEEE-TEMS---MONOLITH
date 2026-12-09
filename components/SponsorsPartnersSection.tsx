@@ -62,11 +62,29 @@ function PartnerCard({ slot }: { slot: PartnerSlot }) {
 function communityLogoItem(slot: PartnerSlot): LogoItem {
   if (slot.logo) {
     return {
-      src: slot.logo,
-      alt: slot.name,
       title: slot.name,
       href: slot.href,
-      height: 36,
+      ariaLabel: slot.name,
+      node: (
+        <span className="inline-flex items-center gap-2.5 rounded-full border border-hairline bg-raised/50 px-3 py-1.5 whitespace-nowrap">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={slot.logo}
+            alt=""
+            width={slot.logoWidth ?? 120}
+            height={slot.logoHeight ?? 120}
+            className={`w-auto rounded-md object-contain ${
+              slot.labelWithLogo ? "h-8" : "h-10 max-w-[9rem]"
+            }`}
+            draggable={false}
+          />
+          {slot.labelWithLogo ? (
+            <span className="font-display text-sm font-semibold tracking-tight text-mist">
+              {slot.name}
+            </span>
+          ) : null}
+        </span>
+      ),
     };
   }
 
