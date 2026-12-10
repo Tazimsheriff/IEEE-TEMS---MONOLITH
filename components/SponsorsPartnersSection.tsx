@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import LogoLoop, { type LogoItem } from "@/components/LogoLoop";
+import { useTheme } from "@/components/ThemeProvider";
 import {
   COMMUNITY_PARTNERS,
   SPONSORS,
@@ -12,26 +13,46 @@ import {
 
 const TIER_LABEL: Record<PartnerSlot["tier"], string> = {
   title: "Title Sponsor",
+  aiCredits: "AI Credits Sponsor",
   gold: "Gold",
   silver: "Silver",
   partner: "Partner",
 };
 
 function PartnerCard({ slot }: { slot: PartnerSlot }) {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const tierText = slot.tierLabel ?? TIER_LABEL[slot.tier];
+  const logoSrc =
+    isLight && slot.logoLight ? slot.logoLight : (slot.logo ?? "");
+  const isSvg = logoSrc.endsWith(".svg");
+
   const inner = (
     <div className="glass-panel flex min-h-[156px] flex-col items-center justify-center gap-3 rounded-[14px] px-8 py-7 text-center transition-colors hover:border-lilac/40 sm:min-h-[172px]">
       {slot.logo ? (
-        <Image
-          src={slot.logo}
-          alt={slot.logoAlt ?? slot.name}
-          width={slot.logoWidth ?? 468}
-          height={slot.logoHeight ?? 171}
-          sizes="(max-width: 640px) 75vw, 280px"
-          className={`h-16 w-auto object-contain opacity-95 sm:h-[76px] ${
-            slot.invertInDark ? "sponsor-logo-invert-dark" : ""
-          }`.trim()}
-        />
+        isSvg ? (
+          // Official brand SVGs (e.g. ElevenLabs) — keep clearance via padding
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={logoSrc}
+            alt={slot.logoAlt ?? slot.name}
+            width={slot.logoWidth ?? 468}
+            height={slot.logoHeight ?? 171}
+            className="h-10 w-auto max-w-[min(100%,280px)] object-contain opacity-95 sm:h-12"
+            draggable={false}
+          />
+        ) : (
+          <Image
+            src={logoSrc}
+            alt={slot.logoAlt ?? slot.name}
+            width={slot.logoWidth ?? 468}
+            height={slot.logoHeight ?? 171}
+            sizes="(max-width: 640px) 75vw, 280px"
+            className={`h-16 w-auto object-contain opacity-95 sm:h-[76px] ${
+              slot.invertInDark ? "sponsor-logo-invert-dark" : ""
+            }`.trim()}
+          />
+        )
       ) : (
         <span className="font-display text-lg font-semibold tracking-tight text-mist sm:text-xl">
           {slot.name}
@@ -103,6 +124,7 @@ function communityLogoItem(slot: PartnerSlot): LogoItem {
 export function SponsorsPartnersSection() {
   const shouldReduceMotion = useReducedMotion();
   const titleSponsors = SPONSORS.filter((s) => s.tier === "title");
+  const aiCreditsSponsors = SPONSORS.filter((s) => s.tier === "aiCredits");
 
   const communityLogos = useMemo(
     () => COMMUNITY_PARTNERS.map(communityLogoItem),
@@ -141,6 +163,19 @@ export function SponsorsPartnersSection() {
             </p>
             <div className="w-full max-w-[360px]">
               {titleSponsors.map((slot) => (
+                <PartnerCard key={slot.id} slot={slot} />
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {aiCreditsSponsors.length > 0 ? (
+          <div className="mt-10 flex flex-col items-center text-center sm:mt-12">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-mute">
+              AI Credits Sponsor
+            </p>
+            <div className="w-full max-w-[360px]">
+              {aiCreditsSponsors.map((slot) => (
                 <PartnerCard key={slot.id} slot={slot} />
               ))}
             </div>
