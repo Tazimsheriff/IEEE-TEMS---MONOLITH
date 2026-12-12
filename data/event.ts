@@ -125,6 +125,7 @@ export const HERO_COPY = {
   subline: "A two-day technology festival. Lead on Day 1, build on Day 2.",
   primaryCta: "Register",
   secondaryCta: "See the schedule",
+  registrationEnds: "Registrations end 15 December",
 };
 
 export const ABOUT_COPY = {
@@ -354,17 +355,21 @@ export const FAQ_ITEMS: FaqItem[] = [
 export interface PartnerSlot {
   id: string;
   name: string;
-  tier: "title" | "gold" | "silver" | "partner";
+  tier: "title" | "aiCredits" | "gold" | "silver" | "partner";
   tierLabel?: string;
   logo?: string;
+  /** Optional light-theme logo (e.g. ElevenLabs black mark). */
+  logoLight?: string;
   logoAlt?: string;
   logoWidth?: number;
   logoHeight?: number;
+  /** When true, show partner name beside the logo (logo has no wordmark). */
+  labelWithLogo?: boolean;
   invertInDark?: boolean;
   href?: string;
 }
 
-/** Title sponsor slot. */
+/** Sponsor slots shown above community partners. */
 export const SPONSORS: PartnerSlot[] = [
   {
     id: "title-1",
@@ -377,6 +382,18 @@ export const SPONSORS: PartnerSlot[] = [
     logoHeight: 171,
     invertInDark: true,
   },
+  {
+    id: "ai-credits-1",
+    name: "ElevenLabs",
+    tier: "aiCredits",
+    tierLabel: "AI Credits Sponsor",
+    logo: "/sponsors/elevenlabs-white.svg",
+    logoLight: "/sponsors/elevenlabs-black.svg",
+    logoAlt: "ElevenLabs",
+    logoWidth: 694,
+    logoHeight: 90,
+    href: "https://elevenlabs.io",
+  },
 ];
 
 export const PARTNERS: PartnerSlot[] = [
@@ -386,16 +403,37 @@ export const PARTNERS: PartnerSlot[] = [
   { id: "partner-4", name: "Outreach Partner", tier: "partner" },
 ];
 
-/** Community partner marks for the LogoLoop marquee — add `logo` when assets land. */
+/** Community partner marks for the LogoLoop marquee. */
 export const COMMUNITY_PARTNERS: PartnerSlot[] = [
-  { id: "cp-1", name: "IEEE TEMS Sairam Chapter", tier: "partner" },
-  { id: "cp-2", name: "Student Branch", tier: "partner" },
-  { id: "cp-3", name: "Dev Collective", tier: "partner" },
-  { id: "cp-4", name: "Campus Hub", tier: "partner" },
-  { id: "cp-5", name: "Open Source Guild", tier: "partner" },
-  { id: "cp-6", name: "Maker Lab", tier: "partner" },
-  { id: "cp-7", name: "Women in Tech", tier: "partner" },
-  { id: "cp-8", name: "Startup Circle", tier: "partner" },
+  {
+    id: "cp-sapiens",
+    name: "Sapiens Campus",
+    tier: "partner",
+    logo: "/partners/sapiens-campus.jpg",
+    logoAlt: "Sapiens Campus",
+    logoWidth: 160,
+    logoHeight: 160,
+    labelWithLogo: true,
+  },
+  {
+    id: "cp-omega",
+    name: "Omega Consortium",
+    tier: "partner",
+    logo: "/partners/omega-consortium.png",
+    logoAlt: "Omega Consortium",
+    logoWidth: 320,
+    logoHeight: 320,
+  },
+  {
+    id: "cp-ai-geeks",
+    name: "AI Geeks",
+    tier: "partner",
+    logo: "/partners/ai-geeks.png",
+    logoAlt: "AI Geeks",
+    logoWidth: 400,
+    logoHeight: 400,
+  },
+  { id: "cp-tems", name: "IEEE TEMS Sairam Chapter", tier: "partner" },
 ];
 
 
