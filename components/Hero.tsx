@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Info } from "lucide-react";
-import { EVENT, getDisplayVenue } from "@/data/event";
+import { EVENT, HERO_COPY, getDisplayVenue } from "@/data/event";
 import { ChapterLogoMark } from "@/components/ChapterLogoMark";
 import { ChapterModal } from "@/components/ChapterModal";
 import { Countdown } from "@/components/Countdown";
@@ -162,6 +162,12 @@ export function Hero() {
               </p>
               <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-mute sm:text-xs sm:tracking-[0.16em] sm:text-sm">
                 Management Summit · Sprintathon
+              </p>
+              <p
+                className="mt-1 rounded-full border border-lilac/35 bg-lilac/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-lilac sm:text-xs sm:tracking-[0.18em]"
+                role="status"
+              >
+                {HERO_COPY.registrationEnds}
               </p>
             </div>
 
