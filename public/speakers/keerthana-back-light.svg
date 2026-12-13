@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e5f2fb"/>
+      <stop offset="1" stop-color="#f3f9fd"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="900" rx="48" fill="url(#bg)"/>
+  <rect x="56" y="72" width="528" height="5" rx="2.5" fill="#00629b"/>
+  <text x="56" y="124" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#00629b">JURY · DAY 2</text>
+  <text x="56" y="176" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#0b1f33">Keerthana MG</text>
+  <text x="56" y="226" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#00629b">ABOUT THE JUDGE</text>
+  <text x="56" y="150" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">Keerthana MG is a software</text>
+  <text x="56" y="188" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">developer building sustainable,</text>
+  <text x="56" y="226" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">market-ready solutions across web,</text>
+  <text x="56" y="264" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">app and machine learning. She</text>
+  <text x="56" y="302" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">leads hackathon teams that turn</text>
+  <text x="56" y="340" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">ideas into products, and as a</text>
+  <text x="56" y="378" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">blogger she explains technical</text>
+  <text x="56" y="416" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">concepts to technical and business</text>
+  <text x="56" y="454" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#1e3a54">audiences.</text>
+</svg>
