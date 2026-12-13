@@ -83,6 +83,23 @@ const SPEAKERS: SpeakerCard[] = [
     featured: true,
   },
   {
+    id: "keerthana-mg",
+    name: "Ms. Keerthana MG",
+    role: "Software Developer & Hackathon Lead",
+    badge: "Jury · Day 2",
+    frontImage: "/speakers/keerthana-front.png",
+    frontImageLight: "/speakers/keerthana-front-light.png",
+    backImage: "/speakers/keerthana-back.svg",
+    backImageLight: "/speakers/keerthana-back-light.svg",
+    photo: "/speakers/keerthana-mg.jpg",
+    photoAlt: "Keerthana MG",
+    photoPosition: "63% 27%",
+    imageFit: "cover",
+    finish: "glossy",
+    bio: "Keerthana MG is a software developer building sustainable, market-ready solutions across web, app and machine learning. She leads hackathon teams that turn ideas into products, and as a blogger she explains technical concepts to technical and business audiences.",
+    featured: true,
+  },
+  {
     id: "tba-2",
     name: "To be added",
     role: "Speaker slot · Details coming soon",
@@ -227,14 +244,18 @@ function SpeakerLanyard({
           </ul>
         ) : null}
 
-        {speaker.workshopTitle && speaker.workshopDescription ? (
+        {(speaker.workshopTitle && speaker.workshopDescription) || speaker.bio ? (
           <div className="mt-5 space-y-3 border-t border-hairline pt-4">
-            <p className="font-display text-base font-semibold text-mist">
-              {speaker.workshopTitle}
-            </p>
-            <p className="text-sm leading-relaxed text-dusk">
-              {speaker.workshopDescription}
-            </p>
+            {speaker.workshopTitle && speaker.workshopDescription ? (
+              <>
+                <p className="font-display text-base font-semibold text-mist">
+                  {speaker.workshopTitle}
+                </p>
+                <p className="text-sm leading-relaxed text-dusk">
+                  {speaker.workshopDescription}
+                </p>
+              </>
+            ) : null}
             {speaker.bio ? (
               <p className="text-sm leading-relaxed text-mute">
                 {speaker.bio}
