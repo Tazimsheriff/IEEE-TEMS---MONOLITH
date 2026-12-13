@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#08121f"/>
+      <stop offset="1" stop-color="#0d1a2a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="900" rx="48" fill="url(#bg)"/>
+  <rect x="56" y="72" width="528" height="5" rx="2.5" fill="#7dd3fc"/>
+  <text x="56" y="124" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#7dd3fc">JURY · DAY 2</text>
+  <text x="56" y="176" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#ffffff">Aravind Kumar J</text>
+  <text x="56" y="226" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#7dd3fc">ABOUT THE JUDGE</text>
+  <text x="56" y="262" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#e2f0fa">Aravind Kumar J (AJ) is an</text>
+  <text x="56" y="300" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#e2f0fa">Engineering Lead at Freshworks</text>
+  <text x="56" y="338" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#e2f0fa">with over 11 years of experience</text>
+  <text x="56" y="376" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#e2f0fa">in software engineering, building</text>
+  <text x="56" y="414" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#e2f0fa">scalable full-stack web</text>
+  <text x="56" y="452" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#e2f0fa">applications. He leads Digital</text>
+  <text x="56" y="490" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#e2f0fa">Dreamers Den (D3), a full-stack AI</text>
+  <text x="56" y="528" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#e2f0fa">developer community that helps</text>
+  <text x="56" y="566" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#e2f0fa">developers learn, share knowledge</text>
+  <text x="56" y="604" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#e2f0fa">and explore emerging technologies.</text>
+</svg>
