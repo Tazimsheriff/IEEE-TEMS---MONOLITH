@@ -114,7 +114,7 @@ for (const theme of Object.values(THEMES)) {
     .toFile(theme.outFront);
 
   const bioLines = wrapText(bioText, 34);
-  let y = 150;
+  let y = 262;
   const bioSvg = bioLines
     .map((line) => {
       const el = `  <text x="56" y="${y}" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="${theme.body}">${escapeXml(line)}</text>`;
