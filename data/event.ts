@@ -33,6 +33,8 @@ export interface PassOption {
   buttonLabel: string;
   urlKey: "day1" | "day2" | "full";
   featured?: boolean;
+  /** Shows a Sold out ribbon and disables registration for this pass. */
+  soldOut?: boolean;
 }
 
 export interface FaqItem {
@@ -295,6 +297,7 @@ export const PASSES_DATA: PassOption[] = [
     detail: "Wednesday 23 December 2026. 6-hour build sprint.",
     buttonLabel: "Register for Day 2",
     urlKey: "day2",
+    soldOut: true,
   },
   {
     id: "full",
