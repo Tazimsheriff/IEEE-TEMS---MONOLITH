@@ -13,6 +13,33 @@ const PASS_KEY_MAP: Record<PassOption["urlKey"], PassKey> = {
   full: "both",
 };
 
+/** Diagonal corner ribbon with a looping shine sweep. */
+function SoldOutRibbon({ reduce }: { reduce: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute right-0 top-0 z-10 h-40 w-40 overflow-hidden rounded-tr-[14px]"
+    >
+      <div className="absolute right-[-48px] top-[34px] w-[210px] rotate-45 overflow-hidden bg-gradient-to-r from-rose-600 to-fuchsia-600 py-1.5 text-center text-[11px] font-bold uppercase tracking-[0.25em] text-white shadow-[0_4px_18px_rgba(225,29,72,0.45)]">
+        <span className="relative z-10">Sold out</span>
+        {reduce ? null : (
+          <motion.span
+            className="absolute inset-y-0 left-0 w-1/3 skew-x-[-20deg] bg-white/35"
+            initial={{ x: "-120%" }}
+            animate={{ x: "420%" }}
+            transition={{
+              duration: 1.8,
+              ease: "easeInOut",
+              repeat: Infinity,
+              repeatDelay: 1.4,
+            }}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
 interface ModalState {
   open: boolean;
   mode: TermsModalMode;
@@ -90,6 +117,7 @@ export function PassesSection() {
         {PASSES_DATA.map((pass, idx) => {
           const gateKey = PASS_KEY_MAP[pass.urlKey];
           const hasForm = PASS_FORMS[gateKey].formUrl.trim().length > 0;
+          const isSoldOut = Boolean(pass.soldOut);
 
           return (
             <motion.article
@@ -102,12 +130,16 @@ export function PassesSection() {
                 delay: idx * 0.07,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={`glass-panel flex flex-col justify-between rounded-[14px] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 ${
+              aria-disabled={isSoldOut || undefined}
+              className={`glass-panel relative flex flex-col justify-between rounded-[14px] p-6 sm:p-7 transition-all duration-300 ${
+                isSoldOut ? "overflow-hidden opacity-80" : "hover:-translate-y-1.5"
+              } ${
                 pass.featured
                   ? "ring-2 ring-amethyst/70 shadow-[0_0_40px_rgba(139,92,246,0.28)]"
                   : ""
               }`}
             >
+              {isSoldOut ? <SoldOutRibbon reduce={!!shouldReduceMotion} /> : null}
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 min-h-[28px]">
                   <h3 className="font-display text-lg font-semibold text-mist">
@@ -152,7 +184,15 @@ export function PassesSection() {
               </div>
 
               <div className="mt-8">
-                {hasForm ? (
+                {isSoldOut ? (
+                  <button
+                    type="button"
+                    disabled
+                    className="flex w-full cursor-not-allowed items-center justify-center rounded-full border border-rose-500/40 bg-deep/50 px-5 py-3 text-sm font-semibold uppercase tracking-wider text-rose-300/80"
+                  >
+                    Sold out
+                  </button>
+                ) : hasForm ? (
                   <button
                     type="button"
                     onClick={(event) => openGate(gateKey, event.currentTarget)}
