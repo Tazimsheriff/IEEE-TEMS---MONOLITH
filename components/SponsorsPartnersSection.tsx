@@ -14,6 +14,7 @@ import {
 const TIER_LABEL: Record<PartnerSlot["tier"], string> = {
   title: "Title Sponsor",
   aiCredits: "AI Credits Sponsor",
+  mentor: "Mentor Partner",
   gold: "Gold",
   silver: "Silver",
   partner: "Partner",
@@ -50,7 +51,7 @@ function PartnerCard({ slot }: { slot: PartnerSlot }) {
             sizes="(max-width: 640px) 75vw, 280px"
             className={`h-16 w-auto object-contain opacity-95 sm:h-[76px] ${
               slot.invertInDark ? "sponsor-logo-invert-dark" : ""
-            }`.trim()}
+            } ${slot.logoBackdrop ? "rounded-lg bg-white p-2" : ""}`.trim()}
           />
         )
       ) : (
@@ -125,6 +126,7 @@ export function SponsorsPartnersSection() {
   const shouldReduceMotion = useReducedMotion();
   const titleSponsors = SPONSORS.filter((s) => s.tier === "title");
   const aiCreditsSponsors = SPONSORS.filter((s) => s.tier === "aiCredits");
+  const mentorSponsors = SPONSORS.filter((s) => s.tier === "mentor");
 
   const communityLogos = useMemo(
     () => COMMUNITY_PARTNERS.map(communityLogoItem),
@@ -176,6 +178,19 @@ export function SponsorsPartnersSection() {
             </p>
             <div className="w-full max-w-[360px]">
               {aiCreditsSponsors.map((slot) => (
+                <PartnerCard key={slot.id} slot={slot} />
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {mentorSponsors.length > 0 ? (
+          <div className="mt-10 flex flex-col items-center text-center sm:mt-12">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-mute">
+              Mentor Partner
+            </p>
+            <div className="w-full max-w-[360px]">
+              {mentorSponsors.map((slot) => (
                 <PartnerCard key={slot.id} slot={slot} />
               ))}
             </div>
