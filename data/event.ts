@@ -356,9 +356,11 @@ export const FAQ_ITEMS: FaqItem[] = [
 export interface PartnerSlot {
   id: string;
   name: string;
-  tier: "title" | "aiCredits" | "gold" | "silver" | "partner";
+  tier: "title" | "aiCredits" | "mentor" | "gold" | "silver" | "partner";
   tierLabel?: string;
   logo?: string;
+  /** Show the logo on a white tile (for logos with a light background). */
+  logoBackdrop?: boolean;
   /** Optional light-theme logo (e.g. ElevenLabs black mark). */
   logoLight?: string;
   logoAlt?: string;
@@ -394,6 +396,17 @@ export const SPONSORS: PartnerSlot[] = [
     logoWidth: 694,
     logoHeight: 90,
     href: "https://elevenlabs.io",
+  },
+  {
+    id: "mentor-1",
+    name: "Mentor Campus",
+    tier: "mentor",
+    tierLabel: "Mentor Partner",
+    logo: "/sponsors/mentor-campus.png",
+    logoAlt: "Mentor Campus, Mentor Partner",
+    logoWidth: 732,
+    logoHeight: 646,
+    logoBackdrop: true,
   },
 ];
 
