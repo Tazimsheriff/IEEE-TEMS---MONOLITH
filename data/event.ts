@@ -288,6 +288,7 @@ export const PASSES_DATA: PassOption[] = [
     detail: "Tuesday 22 December 2026",
     buttonLabel: "Register for Day 1",
     urlKey: "day1",
+    soldOut: true,
   },
   {
     id: "day2",
