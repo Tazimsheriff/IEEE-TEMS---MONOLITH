@@ -309,6 +309,7 @@ export const PASSES_DATA: PassOption[] = [
     buttonLabel: "Register for both days",
     urlKey: "full",
     featured: true,
+    soldOut: true,
   },
 ];
 
