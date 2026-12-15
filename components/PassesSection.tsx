@@ -83,6 +83,7 @@ export function PassesSection() {
   };
 
   const hasDay1Form = PASS_FORMS.day1.formUrl.trim().length > 0;
+  const registrationClosed = PASSES_DATA.every((pass) => pass.soldOut);
 
   return (
     <section
@@ -231,11 +232,15 @@ export function PassesSection() {
       >
         <button
           type="button"
-          disabled={!hasDay1Form}
+          disabled={!hasDay1Form || registrationClosed}
           onClick={(event) => openGate("day1", event.currentTarget)}
           className="cta-primary group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full px-9 py-4 text-sm sm:text-base font-semibold uppercase tracking-wider active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <span>Register Now via Google Form</span>
+          <span>
+            {registrationClosed
+              ? "Registration closed"
+              : "Register Now via Google Form"}
+          </span>
           <ArrowRight
             className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
             aria-hidden="true"
