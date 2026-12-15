@@ -264,12 +264,12 @@ export const JUDGING_DATA: {
 };
 
 export const PRIZES_DATA = {
-  totalPool: "₹15,000",
+  totalPool: "₹16,000",
   totalLabel: "Total prize pool",
   certificateNote: "Participation certificates for Day 2 participants.",
   day1: [
-    { place: "1st Place", amount: "₹2,500" },
-    { place: "2nd Place", amount: "₹1,500" },
+    { place: "1st Place", amount: "₹3,000" },
+    { place: "2nd Place", amount: "₹2,000" },
     { place: "3rd Place", amount: "₹1,000" },
   ],
   day2: [
@@ -352,7 +352,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Will participants receive certificates and prizes?",
     answer:
-      "MONOLITH features a total proposed prize pool of ₹15,000 across both days. Participation certificates will be provided for both Day 1 and Day 2 participants. Winners will receive prizes based on their performance in the respective competitions.",
+      "MONOLITH features a total proposed prize pool of ₹16,000 across both days. Participation certificates will be provided for both Day 1 and Day 2 participants. Winners will receive prizes based on their performance in the respective competitions.",
   },
 ];
 
