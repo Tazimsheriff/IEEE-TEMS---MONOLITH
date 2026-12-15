@@ -82,7 +82,7 @@ export function PassesSection() {
     setModal((prev) => ({ ...prev, open: false }));
   };
 
-  const hasFullPass = PASS_FORMS.both.formUrl.trim().length > 0;
+  const hasDay1Form = PASS_FORMS.day1.formUrl.trim().length > 0;
 
   return (
     <section
@@ -145,7 +145,7 @@ export function PassesSection() {
                   <h3 className="font-display text-lg font-semibold text-mist">
                     {pass.name}
                   </h3>
-                  {pass.badge && (
+                  {pass.badge && !isSoldOut && (
                     <span className="rounded-full border border-lilac/45 bg-raised px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-lilac tabular-nums">
                       {pass.badge}
                     </span>
@@ -231,8 +231,8 @@ export function PassesSection() {
       >
         <button
           type="button"
-          disabled={!hasFullPass}
-          onClick={(event) => openGate("both", event.currentTarget)}
+          disabled={!hasDay1Form}
+          onClick={(event) => openGate("day1", event.currentTarget)}
           className="cta-primary group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full px-9 py-4 text-sm sm:text-base font-semibold uppercase tracking-wider active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <span>Register Now via Google Form</span>
